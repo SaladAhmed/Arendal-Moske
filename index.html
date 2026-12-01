@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- v1781460530 -->
+<!DOCTYPE html><!-- v1781460529 -->
 <html lang="so" dir="ltr">
 <head>
 <meta charset="UTF-8"/>
@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:100;background:var(--green);color:#ecfdf5;b
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links a{padding:5px 8px;border-radius:6px;font-size:11.5px;color:#a7f3d0;transition:background .15s;white-space:nowrap;flex-shrink:0}
 .nav-links a:hover,.nav-links a.on{background:rgba(255,255,255,.16);color:#fff}
-.hdr-right{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .donate-pill{background:var(--amber);color:#064e3b;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .donate-pill:hover{background:var(--amber2)}
 
@@ -80,7 +80,7 @@ header{position:sticky;top:0;z-index:100;background:var(--green);color:#ecfdf5;b
 
 /* ===== CTA BAND ===== */
 .cta-band{background:#ecfdf5;border-top:1px solid #bbf7d0;border-bottom:1px solid #bbf7d0;text-align:center}
-.btn-green{display:inline-block;background:var(--green2);color:#fff;padding:13px 30px;border-radius:9px;font-weight:700;font-size:15px;transition:background .15s;border:none;cursor:pointer}
+.btn-green{display:inline-block;background:var(--green2);color:#fff;padding:13px 30px;border-radius:9px;font-weight:700;font-size:15px;transition:background .15s}
 .btn-green:hover{background:var(--green)}
 
 /* ===== PAGE HEADER ===== */
@@ -90,6 +90,16 @@ header{position:sticky;top:0;z-index:100;background:var(--green);color:#ecfdf5;b
 .pg-hdr p{color:#a7f3d0;font-size:16px}
 
 /* ===== PRAYER ===== */
+.prayer-table{width:100%;background:#fff;border:1px solid #e7e5e4;border-radius:18px;overflow:hidden;border-collapse:collapse}
+.prayer-table th{background:#ecfdf5;color:var(--green);padding:14px 20px;font-size:13px;font-weight:600;text-align:left}
+.prayer-table td{padding:14px 20px;border-top:1px solid #f5f5f4}
+.prayer-table tr:hover td{background:#fafaf9}
+.p-name{font-weight:600;color:var(--stone3)}
+.p-ar{font-size:12px;color:var(--stone);direction:rtl}
+.p-time{font-family:monospace;font-size:16px}
+.p-adhan{color:var(--stone2)}
+.p-iqama{color:var(--green2);font-weight:700}
+.pr-note{text-align:center;font-size:13px;color:var(--stone);margin:14px 0}
 .jumua-box{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:22px 26px;margin-top:24px}
 .jumua-box h3{color:#92400e;font-weight:700;margin-bottom:6px;font-size:16px}
 
@@ -123,6 +133,13 @@ header{position:sticky;top:0;z-index:100;background:var(--green);color:#ecfdf5;b
 .ayah-ar{font-size:22px;color:var(--green);direction:rtl;font-family:Georgia,serif;line-height:1.9;margin-bottom:14px}
 .ayah-txt{font-size:14px;color:var(--stone2);font-style:italic;line-height:1.7}
 
+/* ===== CONTACT ===== */
+.con-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.con-card{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:24px}
+.con-card .ico{font-size:2rem;margin-bottom:10px}
+.con-card h3{font-weight:700;color:var(--green);margin-bottom:6px;font-size:15px}
+.con-card p{font-size:14px;color:var(--stone2)}
+
 /* ===== ABOUT ===== */
 .about-body section{margin-bottom:36px}
 .about-body h2{font-size:20px;font-weight:700;color:var(--green);margin-bottom:10px}
@@ -134,9 +151,17 @@ header{position:sticky;top:0;z-index:100;background:var(--green);color:#ecfdf5;b
 /* ===== GALLERY ===== */
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .gallery-item{border-radius:14px;overflow:hidden;background:#e7e5e4;aspect-ratio:4/3;position:relative;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery-item:hover img{transform:scale(1.05)}
 .gallery-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:var(--green2)}
 .gallery-placeholder .gico{font-size:3rem;margin-bottom:8px}
 .gallery-placeholder p{font-size:13px;font-weight:500}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:10px;object-fit:contain}
+.lb-close{position:absolute;top:20px;right:24px;font-size:32px;color:#fff;cursor:pointer;line-height:1}
+.lb-close:hover{color:var(--amber)}
 
 /* ===== HADITH / COMMUNITY ===== */
 .community-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
@@ -158,10 +183,11 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
 .ft-col p{font-size:13px;line-height:1.9}
 .ft-bottom{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:16px;font-size:12px;color:#6ee7b7}
 
-/* ===== SEASON & MEDIA ===== */
+/* ===== SEASON BUTTONS ===== */
 .ssn-btn{padding:7px 14px;border-radius:20px;border:1.5px solid #bbf7d0;background:#fff;color:var(--stone2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
 .ssn-btn:hover{background:#ecfdf5}
 .ssn-on{background:var(--green2)!important;color:#fff!important;border-color:var(--green2)!important}
+/* ===== MEDIA PAGE ===== */
 .flt-btn{padding:8px 18px;border-radius:20px;border:1.5px solid #bbf7d0;background:#fff;color:var(--stone2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
 .flt-btn:hover{background:#ecfdf5;border-color:var(--green4)}
 .flt-on{background:var(--green2)!important;color:#fff!important;border-color:var(--green2)!important}
@@ -173,19 +199,6 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
 .med-card-body .desc{font-size:13px;color:var(--stone2);line-height:1.5;margin-bottom:12px}
 .med-del{background:none;border:none;color:#dc2626;font-size:12px;cursor:pointer;padding:0}
 .med-del:hover{text-decoration:underline}
-
-.notice-card{background:#fff;border:1px solid #e7e5e4;border-left:4px solid var(--green2);border-radius:14px;padding:18px 22px}
-.notice-card h4{color:var(--green);font-size:16px;font-weight:700;margin-bottom:6px}
-.notice-card p{color:var(--stone2);font-size:14px;line-height:1.6}
-.notice-meta{font-size:12px;color:var(--stone);margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-
-/* ===== CONTACT ===== */
-.con-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.con-card{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:24px}
-.con-card .ico{font-size:2rem;margin-bottom:10px}
-.con-card h3{font-weight:700;color:var(--green);margin-bottom:6px;font-size:15px}
-.con-card p{font-size:14px;color:var(--stone2)}
-
 /* ===== RESPONSIVE ===== */
 @media(max-width:768px){
   .donate-pill{display:none}
@@ -195,6 +208,7 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
   .hero{padding:56px 16px 52px}
   .ev-card{flex-direction:column;gap:10px}
 }
+[dir=rtl] .prayer-table th,[dir=rtl] .prayer-table td{text-align:right}
 [dir=rtl] .lang-drop{right:auto;left:0}
 </style>
 </head>
@@ -241,69 +255,23 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
     <div class="cards3" id="home-cards"></div>
   </div>
 
-  <!-- ===== ANNOUNCEMENTS + ADMIN LOGIN ===== -->
-  <div class="wrap" style="padding-top:0">
-    <div style="border-top:2px solid #bbf7d0;padding-top:44px">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
-        <div>
-          <h2 style="font-size:clamp(1.35rem,2.8vw,1.85rem);font-weight:800;color:var(--green)">📢 Ogeysiisyada Masaajidka</h2>
-          <p style="color:var(--stone);font-size:14px">Wararka iyo ogeysiisyada rasmi ah ee bulshada Arendal</p>
-        </div>
-        <button onclick="toggleAdminAuthBox()" id="admin-auth-toggle" style="background:#ecfdf5;color:var(--green);border:1px solid #6ee7b7;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">🔐 Admin Login</button>
-      </div>
-
-      <div id="admin-auth-box" style="display:none;background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:14px;padding:18px;margin-bottom:22px">
-        <div id="auth-logged-out">
-          <p style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px">Admin Login (Saladahmedmohamed28@gmail.com)</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input type="email" id="adm-email" placeholder="Saladahmedmohamed28@gmail.com" style="padding:8px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:13px;background:#fff;flex:1;min-width:210px"/>
-            <input type="password" id="adm-pass" placeholder="Password" style="padding:8px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:13px;background:#fff;flex:1;min-width:150px"/>
-            <button onclick="signInAdmin()" style="background:var(--green2);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">Login</button>
-          </div>
-          <p id="auth-status-msg" style="font-size:12px;color:#dc2626;margin-top:8px"></p>
-        </div>
-
-        <div id="auth-logged-in" style="display:none">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-            <span id="adm-user-label" style="font-size:13px;font-weight:700;color:var(--green2)"></span>
-            <button onclick="signOutAdmin()" style="background:#fee2e2;color:#991b1b;border:none;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer">Logout</button>
-          </div>
-          <div style="display:grid;gap:10px">
-            <input type="text" id="ann-title" placeholder="Cinwaanka ogeysiiska..." style="padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff"/>
-            <textarea id="ann-body" rows="3" placeholder="Qoraalka ogeysiiska..." style="padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff"></textarea>
-            <button onclick="publishAnnouncement()" style="background:var(--green2);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;justify-self:start">📢 Daabac Ogeysiis</button>
-            <p id="ann-status-msg" style="font-size:12px;color:#065f46;font-weight:600"></p>
-          </div>
-        </div>
-      </div>
-
-      <div id="announcements-list" style="display:flex;flex-direction:column;gap:12px">
-        <div class="notice-card">
-          <h4>Kusoo dhawoow Arendal Moske</h4>
-          <p>Nidaamka ogeysiisyada iyo muxaadarooyinka wuu shaqaynayaa.</p>
-          <div class="notice-meta"><span>Arendal Moske</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ===== SERVICES SECTION ===== -->
   <div class="wrap" style="padding-top:0">
     <div style="border-top:2px solid #bbf7d0;padding-top:48px">
       <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--green);margin-bottom:8px;text-align:center">🕌 Adeegyadeena</h2>
       <p style="text-align:center;color:var(--stone);font-size:15px;margin-bottom:32px">Waxa aan bixino bulshadeena Muslimka ah ee Arendal</p>
       <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
-        <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:28px">
-          <h3 style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:8px">🕌 Shan Salaadood</h3>
-          <p style="font-size:14px;color:var(--stone);line-height:1.65">Salaadaha jamacada maalin kasta, oo ay ku jirto Jimcaha.</p>
+        <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:28px;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,.09)'" onmouseout="this.style.boxShadow='none'">
+          <h3 style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:8px">🕌 De fem daglige bønnene</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.65">Daglig fellesbønner, inkludert fredagsbønn.</p>
         </div>
-        <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:28px">
-          <h3 style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:8px">📖 Dugsi Qur'aan</h3>
-          <p style="font-size:14px;color:var(--stone);line-height:1.65">Barashada Qur'aanka iyo diinta carruurta iyo waayeelka.</p>
+        <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:28px;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,.09)'" onmouseout="this.style.boxShadow='none'">
+          <h3 style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:8px">📖 Koranskole</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.65">Koran- og religionsundervisning for barn og voksne.</p>
         </div>
-        <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:28px">
-          <h3 style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:8px">🤝 Isdhexgalka Bulshada</h3>
-          <p style="font-size:14px;color:var(--stone);line-height:1.65">Munaasabado, kulamo iyo barnaamijyo bulsho sannadka oo dhan.</p>
+        <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:28px;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,.09)'" onmouseout="this.style.boxShadow='none'">
+          <h3 style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:8px">🤝 Fellesskap</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.65">Arrangementer, samlinger og fellesskapsprogrammer hele året.</p>
         </div>
       </section>
     </div>
@@ -362,36 +330,40 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
 <!-- ========== PRAYER ========== -->
 <div class="page" id="page-prayer">
   <div class="pg-hdr"><div class="pg-hdr-inner">
-    <h1 id="pr-h">Waqtiyada Salaadda</h1>
+    <h1 id="pr-h">Bønnetider</h1>
     <p id="pr-date"></p>
   </div></div>
   <div class="wrap-sm">
+
+    <!-- LIVE CLOCK + NEXT PRAYER COUNTDOWN -->
     <div style="background:linear-gradient(135deg,#022c22,#064e3b);color:#fff;border-radius:20px;padding:28px;text-align:center;margin-bottom:28px">
-      <div style="font-size:13px;color:#a7f3d0;margin-bottom:6px" id="pr-localtime-lbl">Waqtiga Hadda</div>
+      <div style="font-size:13px;color:#a7f3d0;margin-bottom:6px" id="pr-localtime-lbl">Nåværende tid</div>
       <div id="pr-clock" style="font-size:clamp(2.4rem,6vw,3.5rem);font-family:monospace;font-weight:800;letter-spacing:.06em;margin-bottom:16px">00:00:00</div>
       <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:14px 20px;display:inline-block;min-width:260px">
-        <div style="font-size:12px;color:#a7f3d0;margin-bottom:4px" id="pr-next-lbl">Salaadda Xigta</div>
+        <div style="font-size:12px;color:#a7f3d0;margin-bottom:4px" id="pr-next-lbl">Næste bønn</div>
         <div style="font-size:20px;font-weight:700" id="pr-next-name">—</div>
         <div style="font-size:13px;color:#6ee7b7;margin-top:4px" id="pr-countdown">—</div>
       </div>
     </div>
 
+    <!-- SEASON SELECTOR -->
     <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;align-items:center">
-      <span id="pr-season-lbl" style="font-size:13px;color:var(--stone);font-weight:500">Xilli:</span>
-      <button onclick="setSeason('winter')"  id="ssn-winter"  class="ssn-btn">❄️ Winter</button>
-      <button onclick="setSeason('spring')"  id="ssn-spring"  class="ssn-btn">🌸 Spring</button>
-      <button onclick="setSeason('summer')"  id="ssn-summer"  class="ssn-btn">☀️ Summer</button>
-      <button onclick="setSeason('autumn')"  id="ssn-autumn"  class="ssn-btn">🍂 Autumn</button>
+      <span id="pr-season-lbl" style="font-size:13px;color:var(--stone);font-weight:500">Sesong:</span>
+      <button onclick="setSeason('winter')"  id="ssn-winter"  class="ssn-btn">❄️ Vinter</button>
+      <button onclick="setSeason('spring')"  id="ssn-spring"  class="ssn-btn">🌸 Vår</button>
+      <button onclick="setSeason('summer')"  id="ssn-summer"  class="ssn-btn">☀️ Sommer</button>
+      <button onclick="setSeason('autumn')"  id="ssn-autumn"  class="ssn-btn">🍂 Høst</button>
       <button onclick="setSeason('ramadan')" id="ssn-ramadan" class="ssn-btn">🌙 Ramadan</button>
     </div>
 
+    <!-- PRAYER TABLE -->
     <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)">
       <table style="width:100%;border-collapse:collapse">
         <thead>
           <tr style="background:#ecfdf5">
-            <th style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--green);text-align:left">Salaadda</th>
-            <th style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--green);text-align:right">Adhan</th>
-            <th style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--green);text-align:right">Iqamah</th>
+            <th id="th-pr" style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--green);text-align:left">Bønn</th>
+            <th id="th-ad" style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--green);text-align:right">Adhan</th>
+            <th id="th-iq" style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--green);text-align:right">Iqamah</th>
           </tr>
         </thead>
         <tbody id="pr-body"></tbody>
@@ -400,21 +372,26 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
 
     <p id="pr-note" style="text-align:center;font-size:13px;color:var(--stone);margin:14px 0"></p>
 
+    <!-- JUMU'AH BOX -->
     <div class="jumua-box">
-      <h3 id="ju-t">🕌 Salaadda Jimcaha</h3>
+      <h3 id="ju-t">🕌 Fredagsbønn</h3>
       <p id="ju-d"></p>
     </div>
 
+    <!-- EDIT TIMES ADMIN -->
     <div style="margin-top:32px;background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:16px;padding:22px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
         <div>
-          <h3 style="font-size:15px;font-weight:700;color:var(--green);margin-bottom:2px">✏️ Beddel Waqtiyada Salaadda</h3>
+          <h3 id="admin-title" style="font-size:15px;font-weight:700;color:var(--green);margin-bottom:2px">✏️ Endre bønnetider</h3>
           <p id="admin-season-name" style="font-size:12px;color:var(--stone)"></p>
         </div>
-        <button onclick="toggleAdmin()" style="background:var(--green);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">✏️ Beddel</button>
+        <button onclick="toggleAdmin()" id="admin-btn" style="background:var(--green);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">✏️ Endre</button>
       </div>
       <div id="admin-panel" style="display:none">
         <div style="display:grid;gap:10px;margin-bottom:14px">
+          <div style="display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;font-size:13px;font-weight:600;color:var(--stone)">
+            <span></span><span id="th-adhan-lbl" style="text-align:center">Adhan</span><span id="th-iqama-lbl" style="text-align:center">Iqamah</span>
+          </div>
           <div style="display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center">
             <label style="font-size:14px;font-weight:600">🌅 Fajr</label>
             <input type="time" id="edit-fajr"    style="padding:8px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;font-family:monospace;background:#fff;text-align:center"/>
@@ -442,12 +419,13 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
           </div>
         </div>
         <div style="display:flex;gap:8px">
-          <button onclick="savePrayers()" style="background:var(--green2);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;flex:1">💾 Kaydi</button>
-          <button onclick="toggleAdmin()" style="background:#fff;color:var(--stone2);border:1px solid #d1d5db;padding:9px 14px;border-radius:8px;font-size:14px;cursor:pointer">Jooji</button>
+          <button onclick="savePrayers()" id="pr-save-btn" style="background:var(--green2);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;flex:1">💾 Lagre</button>
+          <button onclick="toggleAdmin()" id="pr-cancel-btn" style="background:#fff;color:var(--stone2);border:1px solid #d1d5db;padding:9px 14px;border-radius:8px;font-size:14px;cursor:pointer">Avbryt</button>
         </div>
         <div id="save-msg" style="display:none;margin-top:10px;background:#dcfce7;border-radius:8px;padding:8px 14px;font-size:13px;color:#065f46;font-weight:600"></div>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -511,8 +489,8 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
 <!-- ========== DUCOOYIN ========== -->
 <div class="page" id="page-duco">
   <div class="pg-hdr"><div class="pg-hdr-inner">
-    <h1>Ducooyin</h1>
-    <p>Ducooyin iyo xigashooyinka Quraanka iyo Sunnada.</p>
+    <h1 id="duco-h">Ducooyin</h1>
+    <p id="duco-sub">Ducooyin iyo xigashooyinka Quraanka iyo Sunnada.</p>
   </div></div>
   <div class="wrap-sm">
     <div id="duco-list" style="display:flex;flex-direction:column;gap:24px"></div>
@@ -522,833 +500,42 @@ footer{background:#022c22;color:#a7f3d0;margin-top:auto}
 <!-- ========== MEDIA: MUXAADAROOYINKA ========== -->
 <div class="page" id="page-media">
   <div class="pg-hdr"><div class="pg-hdr-inner">
-    <h1>Muxaadarooyinka</h1>
-    <p>Wacdiyada, darsyada iyo casharka diinta — video iyo audio.</p>
+    <h1 id="med-h">Muxaadarooyinka</h1>
+    <p id="med-sub">Wacdiyada, darsyada iyo casharka diinta — video iyo audio.</p>
   </div></div>
   <div class="wrap">
+
+    <!-- ADMIN: KU DAR MEDIA -->
     <div style="margin-bottom:32px;background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:16px;padding:24px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-        <h3 style="font-size:16px;font-weight:700;color:var(--green)">➕ Wacdi cusub ku dar</h3>
-        <button onclick="toggleMediaForm()" style="background:var(--green);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">➕ Ku dar</button>
+        <h3 style="font-size:16px;font-weight:700;color:var(--green)" id="med-add-h">➕ Wacdi cusub ku dar</h3>
+        <button onclick="toggleMediaForm()" id="med-form-btn" style="background:var(--green);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">➕ Ku dar</button>
       </div>
       <div id="media-form" style="display:none">
         <div style="display:grid;gap:12px">
           <div>
-            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px">Cinwaan (Title)</label>
+            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px" id="med-lbl-title">Cinwaan (Title)</label>
             <input id="mf-title" type="text" placeholder="Tusaale: Tawbada iyo Cafiska" style="width:100%;padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff"/>
           </div>
           <div>
-            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px">Sheekh / Macallin</label>
-            <input id="mf-sheikh" type="text" placeholder="Sheekh Maxamed..." style="width:100%;padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff"/>
+            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px" id="med-lbl-sheikh">Sheekh / Macallin</label>
+            <input id="mf-sheikh" type="text" id="mf-sheikh-ph" placeholder="Sheekh Maxamed..." style="width:100%;padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff"/>
           </div>
           <div>
-            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px">Nooca</label>
+            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px" id="med-lbl-type">Nooca</label>
             <select id="mf-type" style="width:100%;padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff">
               <option value="video">🎥 Video (YouTube)</option>
               <option value="audio">🎵 Audio (MP3 / SoundCloud)</option>
             </select>
           </div>
           <div>
-            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px">Link-ka (URL)</label>
+            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px" id="med-lbl-url">Link-ka (URL)</label>
             <input id="mf-url" type="url" placeholder="https://www.youtube.com/watch?v=... ama https://soundcloud.com/..." style="width:100%;padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff"/>
           </div>
-          <div>
-            <label style="font-size:13px;font-weight:500;color:var(--stone2);display:block;margin-bottom:4px">Sharaxaad gaaban</label>
-            <textarea id="mf-desc" rows="2" placeholder="Faahfaahin kooban..." style="width:100%;padding:9px 12px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;background:#fff"></textarea>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:4px">
-            <button onclick="addMediaItem()" style="background:var(--green2);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">💾 Kaydi</button>
-            <button onclick="toggleMediaForm()" style="background:#fff;color:var(--stone2);border:1px solid #d1d5db;padding:10px 16px;border-radius:8px;font-size:14px;cursor:pointer">Jooji</button>
-          </div>
-          <div id="mf-msg" style="display:none;background:#dcfce7;color:#065f46;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600"></div>
         </div>
       </div>
     </div>
-
-    <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap">
-      <button onclick="setMediaFilter('all')" id="flt-all" class="flt-btn flt-on">Dhammaan</button>
-      <button onclick="setMediaFilter('video')" id="flt-video" class="flt-btn">🎥 Video</button>
-      <button onclick="setMediaFilter('audio')" id="flt-audio" class="flt-btn">🎵 Audio</button>
-    </div>
-
-    <div id="media-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px"></div>
   </div>
 </div>
-
-<!-- ========== CONTACT ========== -->
-<div class="page" id="page-contact">
-  <div class="pg-hdr"><div class="pg-hdr-inner">
-    <h1 id="co-h">Nala Soo Xidhiidh</h1>
-    <p id="co-sub"></p>
-  </div></div>
-  <div class="wrap-sm">
-    <div class="con-grid" id="con-grid"></div>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="ft-inner">
-    <div>
-      <div class="ft-brand" id="ft-brand">🕌 Arendal Moske</div>
-      <p class="ft-desc" id="ft-desc"></p>
-    </div>
-    <div class="ft-col">
-      <h4 id="ft-h-hours">Saacadaha</h4>
-      <p id="ft-hours"></p>
-    </div>
-    <div class="ft-col">
-      <h4 id="ft-h-con">Xidhiidhka</h4>
-      <p>Arendal, Norway<br/>Saladahmedmohamed28@gmail.com<br/>+47 00 00 00 00</p>
-    </div>
-  </div>
-  <div class="ft-bottom">© <span id="yr"></span> Arendal Moske. <span id="ft-rights">Dhammaan xuquuqdu way xifdisan yihiin.</span></div>
-</footer>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
-  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {
-  getFirestore, collection, addDoc, deleteDoc, doc,
-  onSnapshot, query, orderBy, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const ADMIN_EMAIL = "Saladahmedmohamed28@gmail.com";
-
-// Ku beddel xogta dhabta ah ee ka timid Firebase Console > Project settings > Your apps
-const firebaseConfig = {
-  apiKey: "KU_BEDDEL_API_KEY_GAAGA",
-  authDomain: "arendal-moske.firebaseapp.com",
-  projectId: "arendal-moske",
-  storageBucket: "arendal-moske.firebasestorage.app",
-  messagingSenderId: "KU_BEDDEL_SENDER_ID",
-  appId: "KU_BEDDEL_APP_ID"
-};
-
-let auth = null;
-let db = null;
-let currentUser = null;
-
-try {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-
-  onAuthStateChanged(auth, (user) => {
-    currentUser = user;
-    const isAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
-    const outEl = document.getElementById("auth-logged-out");
-    const inEl = document.getElementById("auth-logged-in");
-    const lbl = document.getElementById("adm-user-label");
-    if (isAdmin) {
-      if (outEl) outEl.style.display = "none";
-      if (inEl) inEl.style.display = "block";
-      if (lbl) lbl.textContent = "✅ Admin: " + user.email;
-    } else {
-      if (outEl) outEl.style.display = "block";
-      if (inEl) inEl.style.display = "none";
-    }
-    if (typeof renderAnnouncements === "function") renderAnnouncements();
-    if (typeof renderMedia === "function") renderMedia();
-  });
-
-  const annQ = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
-  onSnapshot(annQ, (snap) => {
-    window.__firestoreAnnouncements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (typeof renderAnnouncements === "function") renderAnnouncements();
-  }, () => {});
-
-  const medQ = query(collection(db, "media"), orderBy("createdAt", "desc"));
-  onSnapshot(medQ, (snap) => {
-    window.__firestoreMedia = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (typeof renderMedia === "function") renderMedia();
-  }, () => {});
-} catch (e) {
-  console.warn("Firebase init notice:", e);
-}
-
-window.toggleAdminAuthBox = function () {
-  const box = document.getElementById("admin-auth-box");
-  if (!box) return;
-  box.style.display = (box.style.display === "none" || !box.style.display) ? "block" : "none";
-};
-
-window.signInAdmin = async function () {
-  const email = (document.getElementById("adm-email")?.value || "").trim();
-  const pass = document.getElementById("adm-pass")?.value || "";
-  const msg = document.getElementById("auth-status-msg");
-  if (!auth) {
-    if (msg) msg.textContent = "Fadlan marka hore geli firebaseConfig-gaaga saxda ah.";
-    return;
-  }
-  try {
-    await signInWithEmailAndPassword(auth, email, pass);
-    if (msg) msg.textContent = "";
-  } catch (err) {
-    if (msg) msg.textContent = err.message || "Login-ku wuu fashilmay.";
-  }
-};
-
-window.signOutAdmin = async function () {
-  if (!auth) return;
-  await signOut(auth);
-};
-
-window.publishAnnouncement = async function () {
-  const titleEl = document.getElementById("ann-title");
-  const bodyEl = document.getElementById("ann-body");
-  const statusEl = document.getElementById("ann-status-msg");
-  const title = (titleEl?.value || "").trim();
-  const body = (bodyEl?.value || "").trim();
-  if (!title || !body) return;
-  if (!db || !currentUser) {
-    if (statusEl) statusEl.textContent = "Fadlan marka hore samee Admin Login.";
-    return;
-  }
-  try {
-    await addDoc(collection(db, "announcements"), {
-      title,
-      body,
-      author: currentUser.email,
-      createdAt: serverTimestamp()
-    });
-    titleEl.value = "";
-    bodyEl.value = "";
-    if (statusEl) statusEl.textContent = "✓ Ogeysiiska waa la daabacay.";
-    setTimeout(() => { if (statusEl) statusEl.textContent = ""; }, 2500);
-  } catch (err) {
-    if (statusEl) statusEl.textContent = err.message || "Daabiciddu way fashilantay (hubi Rules iyo email_verified).";
-  }
-};
-
-window.deleteAnnouncement = async function (id) {
-  if (!db || !currentUser || !id) return;
-  await deleteDoc(doc(db, "announcements", id));
-};
-
-window.isCurrentAdmin = function () {
-  return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
-};
-
-window.saveMediaToFirestore = async function (item) {
-  if (!db || !currentUser) return false;
-  await addDoc(collection(db, "media"), {
-    title: item.title,
-    sheikh: item.sheikh || "",
-    type: item.type,
-    url: item.url,
-    desc: item.desc || "",
-    createdAt: serverTimestamp()
-  });
-  return true;
-};
-
-window.deleteMediaFromFirestore = async function (id) {
-  if (!db || !currentUser || !id) return false;
-  await deleteDoc(doc(db, "media", id));
-  return true;
-};
-</script>
-
-<script>
-const T = {
-  so: {
-    brand: "Arendal Moske", donate: "Deeq",
-    nav: { home: "Bogga Hore", about: "Ku Saabsan", prayer: "Salaadda", events: "Munaasabadaha", media: "Muxaadarooyinka", gallery: "Sawirrada", duco: "Ducooyin", donate: "Deeq", contact: "Xidhiidhka" },
-    sub: "Xarunteena diineed — meel aan ku tukano, ku barano, kuna isku xirno bulshadeena Muslimka ah ee Arendal.",
-    cta1: "💚 Taageer Masaajidka", cta2: "Waqtiyada Salaadda",
-    cards: [
-      { ico: "🕌", t: "Shan Salaadood", d: "Salaadaha jamacada maalin kasta, oo ay ku jirto Jimcaha." },
-      { ico: "📖", t: "Dugsi Qur'aan", d: "Barashada Qur'aanka iyo diinta carruurta iyo waayeelka." },
-      { ico: "🤝", t: "Isdhexgalka Bulshada", d: "Munaasabado, kulamo iyo barnaamijyo bulsho sannadka oo dhan." }
-    ],
-    ctaT: "Sida ugu fudud ee aad ku taageeri karto",
-    ctaD: "Deeqdaadu waxay ka caawisaa masaajidka kharashaadka maalinlaha ah, barashada Qur'aanka, iyo adeegyada bulshada Arendal.",
-    donateBtn: "Bixi Deeq Hadda",
-    joinT: "Ku soo biir bulshadeena",
-    joinD: "La soco ogeysiisyada munaasabadaha, waqtiyada salaadda iyo warka cusub ee masaajidka.",
-    hadith: "«Qofkii masaajid u dhisa Alle dartii, Alle wuxuu uga dhisaa guri Jannada dhexdeeda.» (Bukhaari & Muslim)",
-    abH: "Ku Saabsan Masaajidka", abSub: "Xarun diimeed iyo bulsho oo u adeegta Muslimiinta Arendal.",
-    abMT: "Hadafkeena", abMD: "Inaan helno meel nabdoon oo diimeed halkaas oo bulshada Muslimka ah ee Arendal ay ku tukato, ku xoojiso iimaanka, isuna caawiso.",
-    abVT: "Aragtideena", abVD: "Bulsho isku xiran, is-ixtiraamta, oo ka qayb qaadato wanaagga guud ee magaalada Arendal.",
-    abST: "Adeegyada",
-    svcs: ["Shan salaadood maalin kasta", "Khudbadda iyo salaadda Jimcaha", "Dugsi Qur'aan carruurta iyo dadka waaweyn", "Casharro diini ah iyo muxaadarooyin", "Caawinaad bulsho iyo is-dhexgal", "Munaasabadaha Ciidda iyo Ramadaanka"],
-    prH: "Waqtiyada Salaadda", prDate: "Arendal, Norway", prLocaltime: "Waqtiga Hadda", prNext: "Salaadda Xigta", prSeason: "Xilli:",
-    prNote: "Waqtiyada salaadda waxay ku salaysan yihiin Arendal.",
-    juT: "🕌 Salaadda Jimcaha", juD: "Khudbaddu waxay bilaabataa 13:00 Jimce kasta.",
-    evH: "Munaasabadaha", evSub: "Barnaamijyada joogtada ah iyo kulamada bulshada.", evLbl: "Joogto ah",
-    events: [
-      { day: "Jimce", title: "Salaadda Jimcaha & Khudbadda", time: "13:00", desc: "Salaadda Jimcaha ee todobaadlaha ah." },
-      { day: "Sabti–Axad", title: "Dugsi Qur'aan", time: "10:00 – 13:00", desc: "Barashada Qur'aanka, tajwiidka iyo akhlaaqda Islaamka." },
-      { day: "Toddobaadle", title: "Xalqada Barashada Diinta", time: "Ka dib Maqrib", desc: "Darsi diini ah iyo su'aalo iyo jawaabo." }
-    ],
-    donKick: "💚 Sadaqo Jaariyah", donH: "Taageer Masaajidka Arendal", donSub: "Tabarucaagu wuxuu toos u taageeraa hawsha masaajidka.",
-    donVd: "Ku bixi si degdeg ah adigoo isticmaalaya Vipps.", donVb: "Ku bixi Vipps →",
-    donCt: "💳 Kaadh Bangi", donCd: "Taageer hal mar ama si joogto ah.", donCb: "Ku bixi Kaadh →",
-    donBt: "🏦 Wareejin Bangi", donBd: "U dir deeqdaada toos akoonka bangiga ee masaajidka:", donBn: "Magaca akoonka",
-    donAy: "«Kuwa xoolahooda ku bixiya jidka Alle waxay la mid yihiin iniin soo saartay toddoba sabuul...» (Al-Baqarah 2:261)",
-    galH: "Sawirrada", galSub: "Muuqaallo iyo sawirro la xidhiidha masaajidka iyo bulshada.",
-    coH: "Nala Soo Xidhiidh", coSub: "Waxaan ku faraxsanahay su'aalahaaga iyo talooyinkaaga.",
-    conCards: [
-      { ico: "📍", t: "Ciwaanka", d: "Arendal, Agder, Norway" },
-      { ico: "✉️", t: "Iimaylka", d: "Saladahmedmohamed28@gmail.com" },
-      { ico: "📞", t: "Telefoonka", d: "+47 00 00 00 00" }
-    ],
-    ftDesc: "Xarun diimeed iyo bulsho oo loogu talagalay Muslimiinta Arendal iyo nawaaxigeeda.",
-    ftHHours: "Saacadaha", ftHours: "Jimce: 13:00 Jimcaha\nSabti–Axad: Dugsi Qur'aan",
-    ftHCon: "Xidhiidhka", ftRights: "Dhammaan xuquuqdu way xifdisan yihiin."
-  },
-  no: {
-    brand: "Arendal Moske", donate: "Støtt",
-    nav: { home: "Hjem", about: "Om oss", prayer: "Bønnetider", events: "Arrangementer", media: "Foredrag", gallery: "Galleri", duco: "Dua", donate: "Støtt", contact: "Kontakt" },
-    sub: "Vårt religiøse senter — et sted for bønn, læring og fellesskap for det muslimske miljøet i Arendal.",
-    cta1: "💚 Støtt Moskeen", cta2: "Bønnetider",
-    cards: [
-      { ico: "🕌", t: "De fem daglige bønnene", d: "Daglige fellesbønner, inkludert fredagsbønn." },
-      { ico: "📖", t: "Koranskole", d: "Koran- og religionsundervisning for barn og voksne." },
-      { ico: "🤝", t: "Fellesskap", d: "Arrangementer, samlinger og fellesskapsprogrammer hele året." }
-    ],
-    ctaT: "Den enkleste måten å støtte på", ctaD: "Din støtte dekker daglig drift, koranskole og sosiale tiltak for fellesskapet i Arendal.",
-    donateBtn: "Gi en gave nå", joinT: "Bli med i fellesskapet", joinD: "Hold deg oppdatert på arrangementer, bønnetider og nyheter fra moskeen.",
-    hadith: "«Den som bygger en moské for Allahs skyld, vil Allah bygge et hus for ham i Paradis.» (Bukhari & Muslim)",
-    abH: "Om Moskeen", abSub: "Et religiøst og sosialt senter for muslimer i Arendal.",
-    abMT: "Vårt formål", abMD: "Å tilby et trygt og inkluderende senter der muslimer i Arendal kan be, styrke troen og støtte hverandre.",
-    abVT: "Vår visjon", abVD: "Et samlet fellesskap som preges av respekt og positivt bidrag i Arendal.",
-    abST: "Tjenester", svcs: ["Fem daglige bønner", "Fredagsbønn (Jumu'ah)", "Koranskole for barn og voksne", "Undervisning og foredrag", "Sosial støtte og fellesskap", "Eid- og Ramadan-arrangementer"],
-    prH: "Bønnetider", prDate: "Arendal, Norge", prLocaltime: "Nåværende tid", prNext: "Neste bønn", prSeason: "Sesong:",
-    prNote: "Bønnetidene er tilpasset Arendal.", juT: "🕌 Fredagsbønn", juD: "Khutbah starter kl. 13:00 hver fredag.",
-    evH: "Arrangementer", evSub: "Faste programmer og samlinger for fellesskapet.", evLbl: "Fast",
-    events: [
-      { day: "Fredag", title: "Fredagsbønn & Khutbah", time: "13:00", desc: "Ukentlig fredagsbønn." },
-      { day: "Lør–Søn", title: "Koranskole", time: "10:00 – 13:00", desc: "Undervisning i Koran, tajwid og islamske verdier." },
-      { day: "Ukentlig", title: "Kunnskapssirkel", time: "Etter Maghrib", desc: "Felles læring og spørsmål og svar." }
-    ],
-    donKick: "💚 Sadaqah Jariyah", donH: "Støtt Arendal Moske", donSub: "Ditt bidrag går direkte til moskeens drift.",
-    donVd: "Betal raskt og enkelt med Vipps.", donVb: "Gi med Vipps →",
-    donCt: "💳 Bankkort", donCd: "Engangsgave eller fast støtte.", donCb: "Gi med kort →",
-    donBt: "🏦 Bankoverføring", donBd: "Overfør direkte til moskeens konto:", donBn: "Kontonavn",
-    donAy: "«De som gir av sin rikdom for Allahs sak er som et korn som spirer frem syv aks...» (Al-Baqarah 2:261)",
-    galH: "Galleri", galSub: "Bilder og glimt fra moskeen og fellesskapet.",
-    coH: "Kontakt oss", coSub: "Vi setter pris på dine spørsmål og innspill.",
-    conCards: [
-      { ico: "📍", t: "Adresse", d: "Arendal, Agder, Norge" },
-      { ico: "✉️", t: "E-post", d: "Saladahmedmohamed28@gmail.com" },
-      { ico: "📞", t: "Telefon", d: "+47 00 00 00 00" }
-    ],
-    ftDesc: "Et religiøst og sosialt senter for muslimer i Arendal og omegn.",
-    ftHHours: "Åpningstider", ftHours: "Fredag: 13:00 Jumu'ah\nLør–Søn: Koranskole",
-    ftHCon: "Kontakt", ftRights: "Alle rettigheter reservert."
-  },
-  en: {
-    brand: "Arendal Moske", donate: "Donate",
-    nav: { home: "Home", about: "About", prayer: "Prayer Times", events: "Events", media: "Lectures", gallery: "Gallery", duco: "Duas", donate: "Donate", contact: "Contact" },
-    sub: "Our religious center — a place to pray, learn, and connect our Muslim community in Arendal.",
-    cta1: "💚 Support the Mosque", cta2: "Prayer Times",
-    cards: [
-      { ico: "🕌", t: "Five Daily Prayers", d: "Daily congregation prayers, including Jumu'ah." },
-      { ico: "📖", t: "Quran School", d: "Quran and Islamic studies for children and adults." },
-      { ico: "🤝", t: "Community", d: "Gatherings, events, and community programs year-round." }
-    ],
-    ctaT: "The simplest way to support", ctaD: "Your donation helps cover daily operations, Quran education, and community services in Arendal.",
-    donateBtn: "Donate Now", joinT: "Join our community", joinD: "Stay updated on events, prayer times, and announcements from the mosque.",
-    hadith: "“Whoever builds a mosque for the sake of Allah, Allah will build a house for them in Paradise.” (Bukhari & Muslim)",
-    abH: "About the Mosque", abSub: "A religious and community hub serving Muslims in Arendal.",
-    abMT: "Our Mission", abMD: "To provide a welcoming space where Muslims in Arendal can pray, strengthen faith, and support one another.",
-    abVT: "Our Vision", abVD: "A united community built on mutual respect and positive contribution in Arendal.",
-    abST: "Services", svcs: ["Five daily prayers", "Friday prayer (Jumu'ah)", "Quran school for kids & adults", "Classes and lectures", "Community support & outreach", "Eid & Ramadan programs"],
-    prH: "Prayer Times", prDate: "Arendal, Norway", prLocaltime: "Current Time", prNext: "Next Prayer", prSeason: "Season:",
-    prNote: "Prayer times are set for Arendal.", juT: "🕌 Friday Prayer", juD: "Khutbah starts at 13:00 every Friday.",
-    evH: "Events", evSub: "Regular programs and community gatherings.", evLbl: "Regular",
-    events: [
-      { day: "Friday", title: "Jumu'ah Prayer & Khutbah", time: "13:00", desc: "Weekly Friday congregation prayer." },
-      { day: "Sat–Sun", title: "Quran School", time: "10:00 – 13:00", desc: "Learning Quran, tajwid, and Islamic character." },
-      { day: "Weekly", title: "Study Circle", time: "After Maghrib", desc: "Islamic learning session and Q&A." }
-    ],
-    donKick: "💚 Sadaqah Jariyah", donH: "Support Arendal Mosque", donSub: "Your contribution directly supports the mosque.",
-    donVd: "Give quickly using Vipps.", donVb: "Donate with Vipps →",
-    donCt: "💳 Bank Card", donCd: "One-time gift or recurring support.", donCb: "Donate by Card →",
-    donBt: "🏦 Bank Transfer", donBd: "Transfer directly to the mosque account:", donBn: "Account name",
-    donAy: "“Those who spend their wealth in the way of Allah are like a seed that grows seven spikes...” (Al-Baqarah 2:261)",
-    galH: "Gallery", galSub: "Moments and photos from the mosque and community.",
-    coH: "Contact Us", coSub: "We welcome your questions and feedback.",
-    conCards: [
-      { ico: "📍", t: "Address", d: "Arendal, Agder, Norway" },
-      { ico: "✉️", t: "Email", d: "Saladahmedmohamed28@gmail.com" },
-      { ico: "📞", t: "Phone", d: "+47 00 00 00 00" }
-    ],
-    ftDesc: "A religious and community center for Muslims in Arendal and surrounding areas.",
-    ftHHours: "Hours", ftHours: "Friday: 13:00 Jumu'ah\nSat–Sun: Quran School",
-    ftHCon: "Contact", ftRights: "All rights reserved."
-  },
-  ar: {
-    brand: "مسجد أريندال", donate: "تبرع",
-    nav: { home: "الرئيسية", about: "عن المسجد", prayer: "مواقيت الصلاة", events: "الفعاليات", media: "المحاضرات", gallery: "الصور", duco: "أدعية", donate: "تبرع", contact: "تواصل معنا" },
-    sub: "مركزنا الديني — مكان للصلاة والتعلم وترابط المجتمع المسلم في أريندال.",
-    cta1: "💚 ادعم المسجد", cta2: "مواقيت الصلاة",
-    cards: [
-      { ico: "🕌", t: "الصلوات الخمس", d: "الصلوات اليومية في الجماعة بما فيها صلاة الجمعة." },
-      { ico: "📖", t: "مدرسة القرآن", d: "تعليم القرآن والعلوم الشرعية للصغار والكبار." },
-      { ico: "🤝", t: "التواصل المجتمعي", d: "لقاءات وفعاليات وبرامج مجتمعية طوال العام." }
-    ],
-    ctaT: "أسهل طريقة لدعم المسجد", ctaD: "تبرعك يساهم في تشغيل المسجد وتعليم القرآن وخدمة المجتمع في أريندال.",
-    donateBtn: "تبرع الآن", joinT: "انضم إلى مجتمعنا", joinD: "تابع الفعاليات ومواقيت الصلاة وأخبار المسجد أولاً بأول.",
-    hadith: "«مَنْ بَنَى مَسْجِدًا لِلَّهِ بَنَى اللَّهُ لَهُ بَيْتًا فِي الْجَنَّةِ» (متفق عليه)",
-    abH: "عن المسجد", abSub: "مركز ديني واجتماعي يخدم المسلمين في أريندال.",
-    abMT: "رسالتنا", abMD: "توفير بيئة إيمانية آمنة تجمع مسلمي أريندال على الصلاة والتعلم والتكافل.",
-    abVT: "رؤيتنا", abVD: "مجتمع متماسك يسوده الاحترام والمشاركة الإيجابية في أريندال.",
-    abST: "الخدمات", svcs: ["الصلوات الخمس اليومية", "صلاة الجمعة والخطبة", "مدرسة القرآن للأطفال والكبار", "دروس ومحاضرات علمية", "رعاية اجتماعية وأنشطة", "برامج رمضان والعيدين"],
-    prH: "مواقيت الصلاة", prDate: "أريندال، النرويج", prLocaltime: "الوقت الحالي", prNext: "الصلاة القادمة", prSeason: "الفصل:",
-    prNote: "المواقيت مخصصة لمدينة أريندال.", juT: "🕌 صلاة الجمعة", juD: "تبدأ الخطبة الساعة 13:00 كل جمعة.",
-    evH: "الفعاليات", evSub: "برامج منتظمة ولقاءات للمجتمع.", evLbl: "منتظم",
-    events: [
-      { day: "الجمعة", title: "صلاة الجمعة والخطبة", time: "13:00", desc: "صلاة الجمعة الأسبوعية." },
-      { day: "السبت–الأحد", title: "مدرسة القرآن", time: "10:00 – 13:00", desc: "تعليم القرآن والتجويد والآداب الإسلامية." },
-      { day: "أسبوعياً", title: "حلقة علمية", time: "بعد المغرب", desc: "درس علمي ولقاء أسئلة وأجوبة." }
-    ],
-    donKick: "💚 صدقة جارية", donH: "ادعم مسجد أريندال", donSub: "مساهمتك تدعم مباشرة أنشطة المسجد.",
-    donVd: "تبرع سريع عبر Vipps.", donVb: "تبرع عبر Vipps →",
-    donCt: "💳 بطاقة بنكية", donCd: "تبرع لمرة واحدة أو دوري.", donCb: "تبرع بالبطاقة →",
-    donBt: "🏦 تحويل بنكي", donBd: "حوّل مباشرة إلى حساب المسجد:", donBn: "اسم الحساب",
-    donAy: "«مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ» (البقرة: 261)",
-    galH: "الصور", galSub: "لقطات وصور من المسجد والمجتمع.",
-    coH: "تواصل معنا", coSub: "نسعد باستفساراتكم ومقترحاتكم.",
-    conCards: [
-      { ico: "📍", t: "العنوان", d: "أريندال، أغدر، النرويج" },
-      { ico: "✉️", t: "البريد الإلكتروني", d: "Saladahmedmohamed28@gmail.com" },
-      { ico: "📞", t: "الهاتف", d: "+47 00 00 00 00" }
-    ],
-    ftDesc: "مركز ديني واجتماعي لمسلمي أريندال وما حولها.",
-    ftHHours: "الأوقات", ftHours: "الجمعة: 13:00 الجمعة\nالسبت–الأحد: مدرسة القرآن",
-    ftHCon: "التواصل", ftRights: "جميع الحقوق محفوظة."
-  }
-};
-
-const SEASONS = {
-  winter:  { fajr:"06:15", fajrIq:"06:35", dhuhr:"12:15", dhuhrIq:"12:35", asr:"14:10", asrIq:"14:25", maghrib:"16:05", maghribIq:"16:10", isha:"17:45", ishaIq:"18:00" },
-  spring:  { fajr:"04:45", fajrIq:"05:05", dhuhr:"12:25", dhuhrIq:"12:45", asr:"16:00", asrIq:"16:15", maghrib:"19:50", maghribIq:"19:55", isha:"21:40", ishaIq:"21:55" },
-  summer:  { fajr:"03:15", fajrIq:"03:35", dhuhr:"12:30", dhuhrIq:"12:50", asr:"16:45", asrIq:"17:00", maghrib:"21:35", maghribIq:"21:40", isha:"23:20", ishaIq:"23:35" },
-  autumn:  { fajr:"05:30", fajrIq:"05:50", dhuhr:"12:10", dhuhrIq:"12:30", asr:"14:45", asrIq:"15:00", maghrib:"17:30", maghribIq:"17:35", isha:"19:15", ishaIq:"19:30" },
-  ramadan: { fajr:"05:00", fajrIq:"05:20", dhuhr:"12:20", dhuhrIq:"12:40", asr:"15:30", asrIq:"15:45", maghrib:"18:45", maghribIq:"18:50", isha:"20:30", ishaIq:"20:45" }
-};
-
-let lang = localStorage.getItem("am_lang") || "so";
-let season = localStorage.getItem("am_season") || "winter";
-let mediaFilter = "all";
-window.__firestoreAnnouncements = [];
-window.__firestoreMedia = null;
-
-function getSavedSeasons() {
-  try {
-    const raw = JSON.parse(localStorage.getItem("am_seasons") || "{}");
-    const out = {};
-    Object.keys(SEASONS).forEach(k => { out[k] = { ...SEASONS[k], ...(raw[k] || {}) }; });
-    return out;
-  } catch {
-    return SEASONS;
-  }
-}
-
-function go(page) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  const target = document.getElementById("page-" + page) || document.getElementById("page-home");
-  target.classList.add("active");
-  document.querySelectorAll("nav a, .mob-nav-inner a").forEach(a => {
-    a.classList.toggle("on", a.dataset.page === page);
-  });
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function toggleLang() {
-  document.getElementById("langDrop").classList.toggle("open");
-}
-
-function setLang(l) {
-  lang = l;
-  localStorage.setItem("am_lang", l);
-  document.documentElement.lang = l;
-  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-  const labels = { so: "🇸🇴 Soomaali ▾", no: "🇳🇴 Norsk ▾", en: "🇬🇧 English ▾", ar: "🇸🇦 العربية ▾" };
-  document.getElementById("langBtn").textContent = labels[l] || "🇸🇴 Soomaali ▾";
-  document.getElementById("langDrop").classList.remove("open");
-  applyTranslations();
-}
-
-function applyTranslations() {
-  const d = T[lang] || T.so;
-  document.getElementById("hdr-brand").textContent = d.brand;
-  document.getElementById("hdr-donate").textContent = d.donate;
-
-  const pages = ["home","about","prayer","events","media","gallery","duco","donate","contact"];
-  const navHtml = pages.map(p => `<a href="#" data-page="${p}" onclick="go('${p}');return false">${d.nav[p]}</a>`).join("");
-  document.getElementById("deskNav").innerHTML = navHtml;
-  document.getElementById("mobNav").innerHTML = navHtml;
-  const activePage = (document.querySelector(".page.active")?.id || "page-home").replace("page-", "");
-  document.querySelectorAll("nav a, .mob-nav-inner a").forEach(a => a.classList.toggle("on", a.dataset.page === activePage));
-
-  document.getElementById("h-brand").textContent = d.brand;
-  document.getElementById("h-sub").textContent = d.sub;
-  document.getElementById("h-cta1").textContent = d.cta1;
-  document.getElementById("h-cta2").textContent = d.cta2;
-  document.getElementById("home-cards").innerHTML = d.cards.map(c => `
-    <div class="card"><div class="card-ico">${c.ico}</div><h3>${c.t}</h3><p>${c.d}</p></div>
-  `).join("");
-
-  document.getElementById("h-cta-t").textContent = d.ctaT;
-  document.getElementById("h-cta-d").textContent = d.ctaD;
-  document.getElementById("h-donate-btn").textContent = d.donateBtn;
-  document.getElementById("h-join-t").textContent = d.joinT;
-  document.getElementById("h-join-d").textContent = d.joinD;
-  document.getElementById("h-hadith").textContent = d.hadith;
-
-  document.getElementById("ab-h").textContent = d.abH;
-  document.getElementById("ab-sub").textContent = d.abSub;
-  document.getElementById("ab-m-t").textContent = d.abMT;
-  document.getElementById("ab-m-d").textContent = d.abMD;
-  document.getElementById("ab-v-t").textContent = d.abVT;
-  document.getElementById("ab-v-d").textContent = d.abVD;
-  document.getElementById("ab-s-t").textContent = d.abST;
-  document.getElementById("svc-grid").innerHTML = d.svcs.map(s => `
-    <div class="svc-item"><span class="svc-chk">✓</span><span>${s}</span></div>
-  `).join("");
-
-  document.getElementById("pr-h").textContent = d.prH;
-  document.getElementById("pr-date").textContent = d.prDate;
-  document.getElementById("pr-localtime-lbl").textContent = d.prLocaltime;
-  document.getElementById("pr-next-lbl").textContent = d.prNext;
-  document.getElementById("pr-season-lbl").textContent = d.prSeason;
-  document.getElementById("pr-note").textContent = d.prNote;
-  document.getElementById("ju-t").textContent = d.juT;
-  document.getElementById("ju-d").textContent = d.juD;
-
-  document.getElementById("ev-h").textContent = d.evH;
-  document.getElementById("ev-sub").textContent = d.evSub;
-  document.getElementById("ev-list").innerHTML = d.events.map(ev => `
-    <div class="ev-card">
-      <div class="ev-badge"><div class="ev-badge-lbl">${d.evLbl}</div><div class="ev-badge-day">${ev.day}</div></div>
-      <div class="ev-body"><h3>${ev.title}</h3><div class="ev-time">${ev.time}</div><div class="ev-desc">${ev.desc}</div></div>
-    </div>
-  `).join("");
-
-  document.getElementById("don-kick").textContent = d.donKick;
-  document.getElementById("don-h").textContent = d.donH;
-  document.getElementById("don-sub").textContent = d.donSub;
-  document.getElementById("don-vd").textContent = d.donVd;
-  document.getElementById("don-vb").textContent = d.donVb;
-  document.getElementById("don-ct").textContent = d.donCt;
-  document.getElementById("don-cd").textContent = d.donCd;
-  document.getElementById("don-cb").textContent = d.donCb;
-  document.getElementById("don-bt").textContent = d.donBt;
-  document.getElementById("don-bd").textContent = d.donBd;
-  document.getElementById("don-bn").textContent = d.donBn;
-  document.getElementById("don-ay").textContent = d.donAy;
-
-  document.getElementById("gal-h").textContent = d.galH;
-  document.getElementById("gal-sub").textContent = d.galSub;
-  document.getElementById("gal-grid").innerHTML = [
-    { ico: "🕌", lbl: "Arendal Moske" },
-    { ico: "📖", lbl: "Dugsi Qur'aan" },
-    { ico: "🤝", lbl: "Kulanka Bulshada" }
-  ].map(g => `
-    <div class="gallery-item"><div class="gallery-placeholder"><div class="gico">${g.ico}</div><p>${g.lbl}</p></div></div>
-  `).join("");
-
-  document.getElementById("duco-list").innerHTML = [
-    { ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", tr: "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.", so: "Rabbiyow na sii adduunyada wanaag iyo aakhiradana wanaag, kana naga kor cadaabta Naarta." },
-    { ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا", tr: "Allahumma inni as'aluka 'ilman nafi'an wa rizqan tayyiban wa 'amalan mutaqabbalan.", so: "Ilaahow waxaan ku weydiisanayaa cilmi anfaca, risaaq wanaagsan, iyo camal la aqbalo." }
-  ].map(x => `
-    <div class="hadith-box">
-      <div class="hadith-ar">${x.ar}</div>
-      <div class="hadith-txt" style="margin-bottom:8px">${x.tr}</div>
-      <div style="text-align:center;font-size:14px;color:var(--green);font-weight:600">${x.so}</div>
-    </div>
-  `).join("");
-
-  document.getElementById("co-h").textContent = d.coH;
-  document.getElementById("co-sub").textContent = d.coSub;
-  document.getElementById("con-grid").innerHTML = d.conCards.map(c => `
-    <div class="con-card"><div class="ico">${c.ico}</div><h3>${c.t}</h3><p>${c.d}</p></div>
-  `).join("");
-
-  document.getElementById("ft-brand").textContent = "🕌 " + d.brand;
-  document.getElementById("ft-desc").textContent = d.ftDesc;
-  document.getElementById("ft-h-hours").textContent = d.ftHHours;
-  document.getElementById("ft-hours").innerHTML = d.ftHours.replace(/\n/g, "<br/>");
-  document.getElementById("ft-h-con").textContent = d.ftHCon;
-  document.getElementById("ft-rights").textContent = d.ftRights;
-
-  renderPrayers();
-  renderAnnouncements();
-  renderMedia();
-}
-
-function renderAnnouncements() {
-  const listEl = document.getElementById("announcements-list");
-  if (!listEl) return;
-  const items = window.__firestoreAnnouncements || [];
-  const isAdm = typeof window.isCurrentAdmin === "function" && window.isCurrentAdmin();
-  if (!items.length) {
-    listEl.innerHTML = `<div class="notice-card"><h4>Kusoo dhawoow Arendal Moske</h4><p>Weli ogeysiis cusub laguma darin.</p><div class="notice-meta"><span>Arendal Moske</span></div></div>`;
-    return;
-  }
-  listEl.innerHTML = items.map(a => `
-    <div class="notice-card">
-      <h4>${escapeHtml(a.title || "")}</h4>
-      <p>${escapeHtml(a.body || "")}</p>
-      <div class="notice-meta">
-        <span>${escapeHtml(a.author || "Arendal Moske")}</span>
-        ${isAdm ? `<button class="med-del" onclick="deleteAnnouncement('${a.id}')">Tirtir</button>` : ""}
-      </div>
-    </div>
-  `).join("");
-}
-
-function setSeason(s) {
-  season = s;
-  localStorage.setItem("am_season", s);
-  renderPrayers();
-}
-
-function renderPrayers() {
-  const all = getSavedSeasons();
-  const cur = all[season] || SEASONS.winter;
-  Object.keys(SEASONS).forEach(k => {
-    const el = document.getElementById("ssn-" + k);
-    if (el) el.classList.toggle("ssn-on", k === season);
-  });
-  document.getElementById("admin-season-name").textContent = "Xilli: " + season.toUpperCase();
-
-  const rows = [
-    { key: "fajr",    name: "🌅 Fajr",    adhan: cur.fajr,    iqama: cur.fajrIq },
-    { key: "dhuhr",   name: "☀️ Dhuhr",   adhan: cur.dhuhr,   iqama: cur.dhuhrIq },
-    { key: "asr",     name: "🌤️ Asr",     adhan: cur.asr,     iqama: cur.asrIq },
-    { key: "maghrib", name: "🌇 Maghrib", adhan: cur.maghrib, iqama: cur.maghribIq },
-    { key: "isha",    name: "🌙 Isha",    adhan: cur.isha,    iqama: cur.ishaIq }
-  ];
-
-  document.getElementById("pr-body").innerHTML = rows.map(r => `
-    <tr>
-      <td style="padding:14px 20px;font-weight:600;border-top:1px solid #f5f5f4">${r.name}</td>
-      <td style="padding:14px 20px;text-align:right;font-family:monospace;font-size:15px;border-top:1px solid #f5f5f4">${r.adhan}</td>
-      <td style="padding:14px 20px;text-align:right;font-family:monospace;font-size:15px;font-weight:700;color:var(--green2);border-top:1px solid #f5f5f4">${r.iqama}</td>
-    </tr>
-  `).join("");
-
-  document.getElementById("edit-fajr").value = cur.fajr;
-  document.getElementById("edit-fajr-iq").value = cur.fajrIq;
-  document.getElementById("edit-dhuhr").value = cur.dhuhr;
-  document.getElementById("edit-dhuhr-iq").value = cur.dhuhrIq;
-  document.getElementById("edit-asr").value = cur.asr;
-  document.getElementById("edit-asr-iq").value = cur.asrIq;
-  document.getElementById("edit-maghrib").value = cur.maghrib;
-  document.getElementById("edit-maghrib-iq").value = cur.maghribIq;
-  document.getElementById("edit-isha").value = cur.isha;
-  document.getElementById("edit-isha-iq").value = cur.ishaIq;
-
-  updateClockAndNext(rows);
-}
-
-function toggleAdmin() {
-  const panel = document.getElementById("admin-panel");
-  panel.style.display = (panel.style.display === "none" || !panel.style.display) ? "block" : "none";
-}
-
-function savePrayers() {
-  const all = getSavedSeasons();
-  all[season] = {
-    fajr: document.getElementById("edit-fajr").value,
-    fajrIq: document.getElementById("edit-fajr-iq").value,
-    dhuhr: document.getElementById("edit-dhuhr").value,
-    dhuhrIq: document.getElementById("edit-dhuhr-iq").value,
-    asr: document.getElementById("edit-asr").value,
-    asrIq: document.getElementById("edit-asr-iq").value,
-    maghrib: document.getElementById("edit-maghrib").value,
-    maghribIq: document.getElementById("edit-maghrib-iq").value,
-    isha: document.getElementById("edit-isha").value,
-    ishaIq: document.getElementById("edit-isha-iq").value
-  };
-  localStorage.setItem("am_seasons", JSON.stringify(all));
-  renderPrayers();
-  const msg = document.getElementById("save-msg");
-  msg.textContent = "✓ Waqtiyada waa la kaydiyay.";
-  msg.style.display = "block";
-  setTimeout(() => { msg.style.display = "none"; }, 2500);
-}
-
-function updateClockAndNext(rows) {
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  const ss = String(now.getSeconds()).padStart(2, "0");
-  const clk = document.getElementById("pr-clock");
-  if (clk) clk.textContent = `${hh}:${mm}:${ss}`;
-
-  if (!rows || !rows.length) return;
-  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-  let nextPrayer = null;
-  let diffSec = 0;
-
-  for (const r of rows) {
-    const [ph, pm] = (r.adhan || "00:00").split(":").map(Number);
-    const pSec = ph * 3600 + pm * 60;
-    if (pSec > nowSec) {
-      nextPrayer = r;
-      diffSec = pSec - nowSec;
-      break;
-    }
-  }
-  if (!nextPrayer) {
-    nextPrayer = rows[0];
-    const [ph, pm] = (nextPrayer.adhan || "06:15").split(":").map(Number);
-    diffSec = (24 * 3600 - nowSec) + (ph * 3600 + pm * 60);
-  }
-
-  const dh = Math.floor(diffSec / 3600);
-  const dm = Math.floor((diffSec % 3600) / 60);
-  const ds = diffSec % 60;
-  const nameEl = document.getElementById("pr-next-name");
-  const cdEl = document.getElementById("pr-countdown");
-  if (nameEl) nameEl.textContent = `${nextPrayer.name} (${nextPrayer.adhan})`;
-  if (cdEl) cdEl.textContent = `-${String(dh).padStart(2,"0")}:${String(dm).padStart(2,"0")}:${String(ds).padStart(2,"0")}`;
-}
-
-function toggleMediaForm() {
-  const f = document.getElementById("media-form");
-  f.style.display = (f.style.display === "none" || !f.style.display) ? "block" : "none";
-}
-
-function setMediaFilter(flt) {
-  mediaFilter = flt;
-  ["all","video","audio"].forEach(k => {
-    const b = document.getElementById("flt-" + k);
-    if (b) b.classList.toggle("flt-on", k === flt);
-  });
-  renderMedia();
-}
-
-function getYouTubeEmbed(url) {
-  try {
-    const u = new URL(url);
-    if (u.hostname.includes("youtu.be")) {
-      return `https://www.youtube.com/embed/${u.pathname.replace("/", "")}`;
-    }
-    const v = u.searchParams.get("v");
-    if (v) return `https://www.youtube.com/embed/${v}`;
-  } catch {}
-  return "";
-}
-
-async function addMediaItem() {
-  const title = (document.getElementById("mf-title").value || "").trim();
-  const sheikh = (document.getElementById("mf-sheikh").value || "").trim();
-  const type = document.getElementById("mf-type").value;
-  const url = (document.getElementById("mf-url").value || "").trim();
-  const desc = (document.getElementById("mf-desc").value || "").trim();
-  const msg = document.getElementById("mf-msg");
-
-  if (!title || !url) {
-    msg.textContent = "Fadlan geli cinwaanka iyo link-ka.";
-    msg.style.display = "block";
-    return;
-  }
-
-  const item = { id: "local-" + Date.now(), title, sheikh, type, url, desc };
-
-  if (typeof window.saveMediaToFirestore === "function" && typeof window.isCurrentAdmin === "function" && window.isCurrentAdmin()) {
-    await window.saveMediaToFirestore(item);
-  } else {
-    const cur = JSON.parse(localStorage.getItem("am_media") || "[]");
-    cur.unshift(item);
-    localStorage.setItem("am_media", JSON.stringify(cur));
-    renderMedia();
-  }
-
-  document.getElementById("mf-title").value = "";
-  document.getElementById("mf-sheikh").value = "";
-  document.getElementById("mf-url").value = "";
-  document.getElementById("mf-desc").value = "";
-  msg.textContent = "✓ Wacdiga waa la kaydiyay.";
-  msg.style.display = "block";
-  setTimeout(() => { msg.style.display = "none"; }, 2500);
-}
-
-async function deleteMediaItem(id, isFirestore) {
-  if (isFirestore && typeof window.deleteMediaFromFirestore === "function") {
-    await window.deleteMediaFromFirestore(id);
-    return;
-  }
-  const cur = JSON.parse(localStorage.getItem("am_media") || "[]").filter(x => x.id !== id);
-  localStorage.setItem("am_media", JSON.stringify(cur));
-  renderMedia();
-}
-
-function renderMedia() {
-  const grid = document.getElementById("media-grid");
-  if (!grid) return;
-  const fsList = Array.isArray(window.__firestoreMedia) ? window.__firestoreMedia : null;
-  const locList = JSON.parse(localStorage.getItem("am_media") || "[]");
-  const isAdm = typeof window.isCurrentAdmin === "function" && window.isCurrentAdmin();
-  const source = fsList !== null ? fsList.map(x => ({ ...x, _fs: true })) : locList.map(x => ({ ...x, _fs: false }));
-  const filtered = mediaFilter === "all" ? source : source.filter(x => x.type === mediaFilter);
-
-  if (!filtered.length) {
-    grid.innerHTML = `<div class="card"><p>Weli muxaadaro lama soo gelin qaybtan.</p></div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered.map(item => {
-    const yt = item.type === "video" ? getYouTubeEmbed(item.url) : "";
-    const playerHtml = yt
-      ? `<iframe src="${yt}" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen loading="lazy"></iframe>`
-      : item.type === "audio"
-        ? `<div style="padding:18px;background:#ecfdf5"><audio controls src="${escapeHtml(item.url)}" style="width:100%"></audio></div>`
-        : `<div style="padding:18px;background:#ecfdf5"><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer" style="color:var(--green2);font-weight:700">Fur Link-ka →</a></div>`;
-
-    return `
-      <div class="med-card">
-        ${playerHtml}
-        <div class="med-card-body">
-          <h3>${escapeHtml(item.title || "")}</h3>
-          ${item.sheikh ? `<div class="sheikh">🎙️ ${escapeHtml(item.sheikh)}</div>` : ""}
-          ${item.desc ? `<div class="desc">${escapeHtml(item.desc)}</div>` : ""}
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer" style="font-size:12px;color:var(--green3);font-weight:600">Link-ga asalka ah</a>
-            ${(!item._fs || isAdm) ? `<button class="med-del" onclick="deleteMediaItem('${item.id}', ${item._fs})">Tirtir</button>` : ""}
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".lang-wrap")) {
-    document.getElementById("langDrop")?.classList.remove("open");
-  }
-});
-
-document.getElementById("yr").textContent = new Date().getFullYear();
-setLang(lang);
-setInterval(() => {
-  const all = getSavedSeasons();
-  const cur = all[season] || SEASONS.winter;
-  updateClockAndNext([
-    { name: "🌅 Fajr", adhan: cur.fajr },
-    { name: "☀️ Dhuhr", adhan: cur.dhuhr },
-    { name: "🌤️ Asr", adhan: cur.asr },
-    { name: "🌇 Maghrib", adhan: cur.maghrib },
-    { name: "🌙 Isha", adhan: cur.isha }
-  ]);
-}, 1000);
-</script>
 </body>
 </html>
