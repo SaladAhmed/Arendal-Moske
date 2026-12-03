@@ -293,8 +293,9 @@ var OLD_API='https://c--d9247eff-2a0e-43f5-9f77-72e1fa8a4bf4-prod.lovable.cloud/
     auth.idToken=j.id_token;auth.refreshToken=j.refresh_token;auth.uid=j.user_id;auth.expiresAt=Date.now()+(+j.expires_in)*1000;
     oSet.call(ls,'fb_auth',JSON.stringify(auth));return true;}
   function token(){if(!auth)return null;if(!auth.expiresAt||auth.expiresAt-60000<Date.now())refresh();return auth&&auth.idToken;}
-  var isAdmin=false;
-  if(token()){var a=sx('GET',FS+'admins/'+auth.uid+'?key='+FIREBASE_API_KEY,null,auth.idToken);isAdmin=a.status===200;}
+  var isAdmin=false,isOwner=false;
+  if(token()){var a=sx('GET',FS+'admins/'+auth.uid+'?key='+FIREBASE_API_KEY,null,auth.idToken);isAdmin=a.status===200;
+    if(isAdmin){try{isOwner=JSON.parse(a.responseText).fields.role.stringValue==='owner';}catch(e){}}}
   if(isAdmin)document.documentElement.classList.add('is-admin');
 
   /* --- akhri xogta --- */
@@ -324,7 +325,7 @@ var OLD_API='https://c--d9247eff-2a0e-43f5-9f77-72e1fa8a4bf4-prod.lovable.cloud/
     return fetch('https://api.cloudinary.com/v1_1/'+CLOUDINARY_CLOUD+'/auto/upload',{method:'POST',body:fd})
       .then(function(r){if(!r.ok)throw Error('upload');return r.json();}).then(function(j){return j.secure_url;});}
 
-  window.__cloud={isAdmin:isAdmin,source:source,user:auth?{email:auth.email,uid:auth.uid}:null,
+  window.__cloud={isAdmin:isAdmin,isOwner:isOwner,source:source,user:auth?{email:auth.email,uid:auth.uid}:null,
     saveContent:async function(key,value){
       if(!isAdmin||!SYNC.test(key))throw Error('Forbidden');
       var r=await fetch(docUrl(key),{method:'PATCH',headers:{Authorization:'Bearer '+token(),'Content-Type':'application/json'},body:JSON.stringify(docBody(key,value))});
@@ -336,6 +337,31 @@ var OLD_API='https://c--d9247eff-2a0e-43f5-9f77-72e1fa8a4bf4-prod.lovable.cloud/
       var j=await r.json();if(!r.ok)throw Error((j.error&&j.error.message)||'LOGIN_FAILED');
       oSet.call(ls,'fb_auth',JSON.stringify({idToken:j.idToken,refreshToken:j.refreshToken,uid:j.localId,email:j.email,expiresAt:Date.now()+(+j.expiresIn)*1000}));},
     logout:function(){oRem.call(ls,'fb_auth');location.reload();},
+    resetPassword:async function(email){
+      var r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+FIREBASE_API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email:email})});
+      var j=await r.json();if(!r.ok)throw Error((j.error&&j.error.message)||'RESET_FAILED');},
+    listAdmins:async function(){
+      if(!isOwner)throw Error('Forbidden');
+      var r=await fetch(FS+'admins?pageSize=100&key='+FIREBASE_API_KEY,{headers:{Authorization:'Bearer '+token()}});
+      if(!r.ok)throw Error('list '+r.status);var j=await r.json();
+      return (j.documents||[]).map(function(d){var f=d.fields||{};return {uid:d.name.split('/').pop(),role:(f.role||{}).stringValue||'',email:(f.email||{}).stringValue||''};});},
+    setAdmin:async function(uid,email){
+      if(!isOwner)throw Error('Forbidden');
+      var r=await fetch(FS+'admins/'+encodeURIComponent(uid)+'?key='+FIREBASE_API_KEY,{method:'PATCH',headers:{Authorization:'Bearer '+token(),'Content-Type':'application/json'},
+        body:JSON.stringify({fields:{role:{stringValue:'admin'},email:{stringValue:email||''},addedBy:{stringValue:auth.email||''},addedAt:{timestampValue:new Date().toISOString()}}})});
+      if(!r.ok)throw Error('save '+r.status);},
+    addAdmin:async function(email){
+      if(!isOwner)throw Error('Forbidden');
+      var pw=Array.from(crypto.getRandomValues(new Uint8Array(18)),function(b){return ('0'+b.toString(16)).slice(-2);}).join('')+'Aa1!';
+      var r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FIREBASE_API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw,returnSecureToken:false})});
+      var j=await r.json();if(!r.ok)throw Error((j.error&&j.error.message)||'SIGNUP_FAILED');
+      await window.__cloud.setAdmin(j.localId,email);
+      await window.__cloud.resetPassword(email);
+      return j.localId;},
+    removeAdmin:async function(uid){
+      if(!isOwner)throw Error('Forbidden');if(auth&&uid===auth.uid)throw Error('Ma tirtiri kartid naftaada');
+      var r=await fetch(FS+'admins/'+encodeURIComponent(uid)+'?key='+FIREBASE_API_KEY,{method:'DELETE',headers:{Authorization:'Bearer '+token()}});
+      if(!r.ok)throw Error('delete '+r.status);},
     subscribe:async function(email){
       var r=await fetch(FS+'subscribers?key='+FIREBASE_API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({fields:{email:{stringValue:email},at:{timestampValue:new Date().toISOString()}}})});
@@ -2038,6 +2064,40 @@ renderPrayerPage();
   function dlg(build){var d=document.createElement('dialog');d.className='content-dialog';build(d);document.body.append(d);
     d.addEventListener('close',function(){d.remove();});d.showModal();return d;}
   function btn(t,cls,fn){var x=document.createElement('button');x.type='button';x.className='content-button '+(cls||'');x.textContent=t;x.onclick=fn;return x;}
+  function manageAdmins(){
+    dlg(function(d){
+      d.innerHTML='<h2>👥 Admin-ada</h2><div class="adm-list" style="margin-bottom:16px">⏳…</div>'+
+        '<form class="adm-add"><label>Ku dar admin cusub (email)<input name="em" type="email" required placeholder="magac@gmail.com"></label>'+
+        '<p style="font-size:12px;color:var(--stone);margin:-6px 0 12px;line-height:1.5">Email ayaa loo diri doonaa si uu u dejiyo password-kiisa. Haddii uu horay akoon u lahaa, geli UID-kiisa hoos.</p>'+
+        '<label>UID (ikhtiyaari)<input name="uid" type="text" placeholder="tusaale: AbC123..."></label>'+
+        '<p class="content-feedback" role="status"></p><div class="content-actions"></div></form>';
+      var list=d.querySelector('.adm-list'),f=d.querySelector('form'),st=d.querySelector('[role=status]');
+      async function load(){list.textContent='⏳…';
+        try{var a=await C.listAdmins();list.replaceChildren();
+          a.sort(function(x,y){return (y.role==='owner')-(x.role==='owner');}).forEach(function(r){
+            var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--editor-border)';
+            var info=document.createElement('div');info.innerHTML='<b></b><br><span style="font-size:12px;color:var(--stone)"></span>';
+            info.querySelector('b').textContent=(r.role==='owner'?'👑 ':'🛡️ ')+(r.email||'(email lama hayo)');
+            info.querySelector('span').textContent=(r.role==='owner'?'Owner':'Admin')+' · '+r.uid;row.append(info);
+            if(r.role!=='owner')row.append(btn('🗑 Ka saar','danger',async function(){
+              if(!confirm('Ka saar '+(r.email||r.uid)+' admin-nimada?'))return;
+              try{await C.removeAdmin(r.uid);load();}catch(err){alert('Khalad: '+err.message);}}));
+            list.append(row);});
+        }catch(err){list.textContent='❌ '+err.message;}}
+      var add=btn('➕ Ku dar','',function(){});add.type='submit';
+      d.querySelector('.content-actions').append(add,btn('Xir','secondary',function(){d.close();}));
+      f.addEventListener('submit',async function(ev){ev.preventDefault();var em=f.em.value.trim(),uid=f.uid.value.trim();
+        add.disabled=true;st.style.color='';st.textContent='⏳…';
+        try{
+          if(uid){await C.setAdmin(uid,em);st.textContent='✅ '+em+' waa admin hadda.';}
+          else{await C.addAdmin(em);st.textContent='✅ '+em+' waa la abuuray. Email ayaa loo diray si uu u dejiyo password-kiisa.';}
+          f.reset();load();
+        }catch(err){st.style.color='#b91c1c';
+          st.textContent=/EMAIL_EXISTS/.test(err.message)?'Email-kan akoon ayuu horay u leeyahay. Qofka ha soo galo bogga (Admin Login) — wuxuu arki doonaa UID-kiisa; ku dar UID-ka halkan.':'Khalad: '+err.message;}
+        add.disabled=false;});
+      load();
+    });
+  }
   b.addEventListener('click',function(e){e.preventDefault();
     if(!C.user){ /* LOGIN */
       dlg(function(d){
@@ -2047,6 +2107,11 @@ renderPrayerPage();
           '<p class="content-feedback" role="status"></p><div class="content-actions"></div></form>';
         var f=d.querySelector('form'),st=d.querySelector('[role=status]'),ok=btn('Gal (Login)','',function(){});ok.type='submit';
         d.querySelector('.content-actions').append(ok,btn('Ka noqo','secondary',function(){d.close();}));
+        var fg=btn('Ilowday password-ka?','secondary',async function(){var em=f.em.value.trim();
+          if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){st.style.color='#b91c1c';st.textContent='Marka hore email-ka geli.';return;}
+          fg.disabled=true;try{await C.resetPassword(em);st.style.color='';st.textContent='✅ Email ayaa loo diray '+em+' — fur oo dejiso password cusub.';}
+          catch(err){st.style.color='#b91c1c';st.textContent='Khalad: '+err.message;}fg.disabled=false;});
+        d.querySelector('.content-actions').append(fg);
         f.addEventListener('submit',async function(ev){ev.preventDefault();ok.disabled=true;st.textContent='⏳…';
           try{await C.login(f.em.value.trim(),f.pw.value);location.reload();}
           catch(err){st.style.color='#b91c1c';st.textContent=/INVALID|PASSWORD|EMAIL/.test(err.message)?'Email ama password khaldan.':'Khalad: '+err.message;ok.disabled=false;}});
@@ -2056,7 +2121,7 @@ renderPrayerPage();
     /* ACCOUNT / MIGRATION */
     dlg(function(d){
       d.innerHTML='<h2>👤 '+C.user.email+'</h2>'+
-        (C.isAdmin?'':'<p style="color:#b91c1c;margin-bottom:14px">Akoonkan admin ma aha. Ku dar UID-kan <b>admins</b> collection-ka Firestore:<br><code style="user-select:all">'+C.user.uid+'</code></p>')+
+        (C.isAdmin?'':'<p style="color:#b91c1c;margin-bottom:14px">Akoonkan admin ma aha. U dir UID-kan owner-ka (Salad) si uu kuu ku daro:<br><code style="user-select:all">'+C.user.uid+'</code></p>')+
         (C.isAdmin?'<p style="margin-bottom:10px;font-size:14px">Xogta hadda laga akhriyay: <b>'+(C.source==='lovable'?'Lovable (hore) ⚠️':'Firebase ✅')+'</b></p>':'')+
         '<pre class="mig-log" style="font-size:12px;max-height:200px;overflow:auto;white-space:pre-wrap;margin-bottom:10px"></pre>'+
         '<div class="content-actions"></div>';
@@ -2074,7 +2139,8 @@ renderPrayerPage();
             log.textContent=u.length+' email:\n\n'+u.map(function(x){return x.email;}).join('\n');
             if(u.length&&navigator.clipboard){navigator.clipboard.writeText(u.map(function(x){return x.email;}).join(', '));log.textContent+='\n\n✅ Waa la koobiyeeyay (clipboard).';}
           }catch(err){log.textContent='❌ '+err.message;}});
-        act.append(sb);}
+        act.append(sb);
+        if(C.isOwner)act.append(btn('👥 Maamul admin-ada','',function(){d.close();manageAdmins();}));}
       act.append(btn('🚪 Ka bax (Logout)','secondary',function(){C.logout();}),btn('Xir','secondary',function(){d.close();}));
     });
   });
