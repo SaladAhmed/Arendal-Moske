@@ -1886,15 +1886,16 @@ function getSeasonTimes(){
 }
 
 function getJumua(){
-  try{ return Object.assign({kh:'13:00',pr:'13:30'}, JSON.parse(localStorage.getItem('arendal_jumua'))||{}); }
-  catch(e){ return {kh:'13:00',pr:'13:30'}; }
+  try{ return Object.assign({kh:'12:30',pr:'12:30'}, JSON.parse(localStorage.getItem('arendal_jumua'))||{}); }
+  catch(e){ return {kh:'12:30',pr:'12:30'}; }
 }
 const JU_L={so:['Salaadda Jimcaha','Khudbada','Salaadda'],no:['Fredagsbønn','Khutbah','Bønn'],en:["Jumu'ah",'Khutbah','Prayer'],ar:['صلاة الجمعة','الخطبة','الصلاة']};
 function renderTicker(){
   const el=document.getElementById('tk-track'); if(!el) return;
   const t=getSeasonTimes(), j=getJumua(), L=JU_L[lang]||JU_L.no;
   const items=PR_NAMES.map(p=>`<span class="tk-item">${p.icon} ${p.name}<b>${t[p.key]||'--:--'}</b></span><span class="tk-sep">◆</span>`).join('')
-    +`<span class="tk-item">🕌 ${L[0]} · ${L[1]}<b>${j.kh}</b> · ${L[2]}<b>${j.pr}</b></span><span class="tk-sep">◆</span>`;
+    +(j.kh===j.pr?`<span class="tk-item">🕌 ${L[0]}<b>${j.kh}</b></span><span class="tk-sep">◆</span>`
+      :`<span class="tk-item">🕌 ${L[0]} · ${L[1]}<b>${j.kh}</b> · ${L[2]}<b>${j.pr}</b></span><span class="tk-sep">◆</span>`);
   el.innerHTML=items+items+items+items;
 }
 
@@ -1979,7 +1980,7 @@ function renderPrayerPage(){
   document.getElementById('th-iq').style.textAlign = ta;
   setText('ju-t', d.ju_t);
   { const j=getJumua(), L=JU_L[lang]||JU_L.no;
-    document.getElementById('ju-d').innerHTML = `${L[1]}: <strong>${j.kh}</strong> · ${L[2]}: <strong>${j.pr}</strong>`; }
+    document.getElementById('ju-d').innerHTML = j.kh===j.pr ? `🕐 <strong>${j.kh}</strong>` : `${L[1]}: <strong>${j.kh}</strong> · ${L[2]}: <strong>${j.pr}</strong>`; }
   renderTicker();
   setText('admin-title', d.admin_title);
   setText('pr-save-btn', d.save);
@@ -2043,7 +2044,7 @@ function savePrayers(){
   });
   localStorage.setItem('arendal_times_'+curSeason, JSON.stringify(times));
   const jk=document.getElementById('edit-ju-kh').value, jp=document.getElementById('edit-ju-pr').value;
-  localStorage.setItem('arendal_jumua', JSON.stringify({kh:jk||'13:00', pr:jp||'13:30'}));
+  localStorage.setItem('arendal_jumua', JSON.stringify({kh:jk||'12:30', pr:jp||'12:30'}));
   localStorage.setItem('arendal_active_season', curSeason); /* xilligan ayaa loo muujinayaa dhammaan booqdayaasha */
   if(typeof render==='function') render();
   renderPrayerPage();
@@ -2230,7 +2231,7 @@ async function uploadMediaFile(inp){var f=inp.files[0];if(!f)return;var st=docum
     events().forEach(function(row){
       var card=el('div',undefined,'ev-card'),badge=el('div',undefined,'ev-badge'),body=el('div',undefined,'ev-body');
       badge.append(el('div',T[lang].ev_day,'ev-badge-lbl'),el('div',row.day,'ev-badge-day'));
-      body.append(el('h3',row.t),el('div','🕐 '+row.time+(row.friday?' · '+L().pr+' '+getJumua().pr:''),'ev-time'),el('div',row.d,'ev-desc'));
+      body.append(el('h3',row.t),el('div','🕐 '+row.time+(row.friday&&getJumua().pr!==row.time?' · '+L().pr+' '+getJumua().pr:''),'ev-time'),el('div',row.d,'ev-desc'));
       if(admin)body.append(button(L().edit,function(){edit('event',row);}));
       card.append(badge,body);list.append(card);
     });
