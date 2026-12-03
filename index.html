@@ -31,6 +31,8 @@
 .content-toolbar select{width:auto;margin:0;max-width:100%}
 .content-feedback{color:var(--green);font-size:14px}
 .ev-body{min-width:0;flex:1}
+/* iPad: menu-gu ha laba saf noqdo halkii uu go'i lahaa */
+@media(min-width:700px){.mob-nav-inner{flex-wrap:wrap;white-space:normal;justify-content:center}}
 /* iPhone: sanduuqyada qoraalka 16px si Safari uusan zoom u samayn */
 @media(max-width:900px){input,select,textarea{font-size:16px!important}}
 @media(max-width:600px){
@@ -104,7 +106,7 @@ header{position:sticky;top:0;z-index:100;background:var(--green);color:#ecfdf5;b
 .sec-sub{color:var(--stone);font-size:15px;margin-bottom:36px}
 
 /* ===== CARDS ===== */
-.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .card{background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:26px;transition:box-shadow .15s}
 .card:hover{box-shadow:0 6px 24px rgba(0,0,0,.09)}
 .card-ico{font-size:2.4rem;margin-bottom:12px}
@@ -441,9 +443,9 @@ var OLD_API='https://c--d9247eff-2a0e-43f5-9f77-72e1fa8a4bf4-prod.lovable.cloud/
   <!-- ===== SERVICES SECTION ===== -->
   <div class="wrap" style="padding-top:0">
     <div style="border-top:2px solid #bbf7d0;padding-top:48px">
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--green);margin-bottom:8px;text-align:center">🕌 Adeegyadeena</h2>
-      <p style="text-align:center;color:var(--stone);font-size:15px;margin-bottom:32px">Waxa aan bixino bulshadeena Muslimka ah ee Arendal</p>
-      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+      <h2 id="svc-h" style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--green);margin-bottom:8px;text-align:center">🕌 Adeegyadeena</h2>
+      <p id="svc-sub" style="text-align:center;color:var(--stone);font-size:15px;margin-bottom:32px">Waxa aan bixino bulshadeena Muslimka ah ee Arendal</p>
+      <section id="svc-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
         <div style="background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:28px;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,.09)'" onmouseout="this.style.boxShadow='none'">
           <h3 style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:8px">🕌 De fem daglige bønnene</h3>
           <p style="font-size:14px;color:var(--stone);line-height:1.65">Daglig fellesbønner, inkludert fredagsbønn.</p>
@@ -2461,9 +2463,16 @@ async function uploadMediaFile(inp){var f=inp.files[0];if(!f)return;var st=docum
   var origRPP=window.renderPrayerPage;
   window.renderPrayerPage=function(){origRPP.apply(this,arguments);applyAutoUI();buildPtAdmin();};
 
+  /* ---------- Adeegyadeena: luqadda ha raacdo ---------- */
+  var SVC_L={so:['🕌 Adeegyadeena','Waxa aan bixino bulshadeena Muslimka ah ee Arendal'],no:['🕌 Våre tjenester','Det vi tilbyr det muslimske fellesskapet i Arendal'],
+    en:['🕌 Our Services','What we offer the Muslim community in Arendal'],ar:['🕌 خدماتنا','ما نقدمه لمجتمع المسلمين في أريندال']};
+  function renderSvc(){var g=document.getElementById('svc-cards');if(!g)return;var d=T[lang],L=SVC_L[lang]||SVC_L.so;
+    setText('svc-h',L[0]);setText('svc-sub',L[1]);
+    g.innerHTML=d.svcs.slice(0,3).concat(d.svcs.slice(3)).map(function(x,i){var ic=['🕌','🕌','📖','📚','💍','🤲'][i]||'✓';
+      return '<div class="card"><h3>'+ic+' '+x+'</h3></div>';}).join('');}
   /* ---------- isku xir render ---------- */
   var r0=window.render;
-  window.render=function(){r0.apply(this,arguments);applyDonate();applyWa();applyAutoUI();buildPtAdmin();};
+  window.render=function(){r0.apply(this,arguments);applyDonate();applyWa();applyAutoUI();buildPtAdmin();renderSvc();};
   window.render();
   /* saacadda: ticker-ka cusbooneysii marka maalintu is beddesho */
   var lastDay=osloParts().join('-');
