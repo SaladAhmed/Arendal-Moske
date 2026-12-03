@@ -2061,7 +2061,8 @@ renderPrayerPage();
 <script>
 (function(){
   var C=window.__cloud, b=document.getElementById('adminLoginBtn'); if(!b||!C) return;
-  if(C.user) b.textContent=(C.isAdmin?'✓ Admin: ':'✓ ')+C.user.email;
+  function nm(e){return String(e||'').split('@')[0];}
+  if(C.user) b.textContent=(C.isOwner?'👑 ':C.isAdmin?'🛡️ ':'✓ ')+nm(C.user.email);
   function dlg(build){var d=document.createElement('dialog');d.className='content-dialog';build(d);document.body.append(d);
     d.addEventListener('close',function(){d.remove();});d.showModal();return d;}
   function btn(t,cls,fn){var x=document.createElement('button');x.type='button';x.className='content-button '+(cls||'');x.textContent=t;x.onclick=fn;return x;}
@@ -2078,8 +2079,8 @@ renderPrayerPage();
           a.sort(function(x,y){return (y.role==='owner')-(x.role==='owner');}).forEach(function(r){
             var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--editor-border)';
             var info=document.createElement('div');info.innerHTML='<b></b><br><span style="font-size:12px;color:var(--stone)"></span>';
-            info.querySelector('b').textContent=(r.role==='owner'?'👑 ':'🛡️ ')+(r.email||'(email lama hayo)');
-            info.querySelector('span').textContent=(r.role==='owner'?'Owner':'Admin')+' · '+r.uid;row.append(info);
+            info.querySelector('b').textContent=(r.role==='owner'?'👑 ':'🛡️ ')+(r.email?nm(r.email):'(magac lama hayo)');
+            info.querySelector('span').textContent=(r.role==='owner'?'Owner':'Admin');row.append(info);
             if(r.role!=='owner')row.append(btn('🗑 Ka saar','danger',async function(){
               if(!confirm('Ka saar '+(r.email||r.uid)+' admin-nimada?'))return;
               try{await C.removeAdmin(r.uid);load();}catch(err){alert('Khalad: '+err.message);}}));
@@ -2121,20 +2122,12 @@ renderPrayerPage();
     }
     /* ACCOUNT / MIGRATION */
     dlg(function(d){
-      d.innerHTML='<h2>👤 '+C.user.email+'</h2>'+
+      d.innerHTML='<h2>👤 '+nm(C.user.email)+'</h2>'+
         (C.isAdmin?'':'<p style="color:#b91c1c;margin-bottom:14px">Akoonkan admin ma aha. U dir UID-kan owner-ka (Salad) si uu kuu ku daro:<br><code style="user-select:all">'+C.user.uid+'</code></p>')+
-        (C.isAdmin?'<p style="margin-bottom:10px;font-size:14px">Xogta hadda laga akhriyay: <b>'+(C.source==='lovable'?'Lovable (hore) ⚠️':'Firebase ✅')+'</b></p>':'')+
         '<pre class="mig-log" style="font-size:12px;max-height:200px;overflow:auto;white-space:pre-wrap;margin-bottom:10px"></pre>'+
         '<div class="content-actions"></div>';
       var act=d.querySelector('.content-actions'),log=d.querySelector('.mig-log');
-      if(C.isAdmin){var m=btn('⬇️ Ka soo guuri xogta Lovable → Firebase','',async function(){
-        if(!confirm('Xogta Lovable waxay ku qormaysaa Firebase (sawirradana Cloudinary). Sii wad?'))return;
-        m.disabled=true;log.textContent='';
-        try{var res=await C.migrate(function(s){log.textContent+=s+'\n';log.scrollTop=1e9;});
-          log.textContent+='\n✅ DHAMMAAD: '+res.keys+' qaybood, '+res.files+' fayl la wareejiyay.'+
-            (res.failed.length?'\n⚠️ '+res.failed.length+' fayl lama wareejin karin:\n'+res.failed.join('\n'):'');
-        }catch(err){log.textContent+='\n❌ '+err.message;m.disabled=false;}});
-        act.append(m);
+      if(C.isAdmin){
         var sb=btn('📋 Subscribers','secondary',async function(){log.textContent='⏳…';
           try{var list=await C.listSubscribers();var seen={},u=list.filter(function(x){var k=x.email.toLowerCase();if(seen[k])return false;seen[k]=1;return true;});
             log.textContent=u.length+' email:\n\n'+u.map(function(x){return x.email;}).join('\n');
