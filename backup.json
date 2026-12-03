@@ -1,0 +1,10 @@
+{
+  "_note": "Kayd xogta bogga (Firestore: site_content) — 2026-12-03. Telefoonka/email-ka xubnaha Hayada waa laga saaray (repo-gu waa public). Subscribers iyo admins kuma jiraan.",
+  "site_content": {
+    "arendal_committee": "[{\"id\": 1796154304655, \"name\": \"Yusuf Bile\", \"role\": \"Leder\", \"phone\": \"\", \"email\": \"\"}, {\"id\": 1796154434137, \"name\": \"Mohamud Ismail\", \"role\": \"Medlem leder\", \"phone\": \"\", \"email\": \"\"}]",
+    "arendal_events": "{\"edits\":{\"event-1\":{\"id\":\"event-1\",\"day\":\"Lørdag\",\"t\":\"Koranskole\",\"time\":\"11:00–15:00\",\"d\":\"Barn — koranlesing og tajwid.\"}},\"added\":[]}",
+    "arendal_media": "[{\"id\":1796155274515,\"title\":\"masjidka faa iidada oo leeyahya\",\"sheikh\":\"sheikh Mohamed dirir\",\"type\":\"video\",\"url\":\"https://www.youtube.com/watch?v=Jb3D4q9pPEM\",\"desc\":\"Fadliga iyo faa'idada laga helo fadhiga masjidka ,\",\"date\":\"12/1/2026\"}]",
+    "arendal_phone": "+4748108186",
+    "arendal_sections": "{}"
+  }
+}

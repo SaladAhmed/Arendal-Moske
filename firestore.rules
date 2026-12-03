@@ -1,0 +1,49 @@
+rules_version = '2';
+// Kayd: Firestore Rules ee mashruuca Firebase "arendal-moske" (la daabacay 2026-12-03).
+// Si dib loogu celiyo: Firebase console → Firestore → Rules → ku dheji faylkan → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Qaybtii hore
+    match /announcements/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.auth.token.email_verified == true
+                   && (
+                     request.auth.token.email == "saladmohamed392@gmail.com"
+                     || request.auth.token.email == "Saladahmedmohamed28@gmail.com"
+                   );
+    }
+
+    // Website-ka Arendal Moske
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isOwner() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'owner';
+    }
+    match /site_content/{key} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && key.matches('arendal_(news|cal|committee|media|times_.+|jumua|phone|wa|email|gallery|events|sections|active_season|ptcfg|donate)');
+    }
+    // Admin-ada: owner kaliya ayaa ku dari kara / ka saari kara
+    match /admins/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isOwner());
+      allow create, update: if isOwner() && uid != request.auth.uid
+        && request.resource.data.role == 'admin';
+      allow delete: if isOwner() && uid != request.auth.uid;
+    }
+    // Subscribe: qof kasta wuu is-qori karaa, admin kaliya ayaa akhrin kara
+    match /subscribers/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'at'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.at is timestamp;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+  }
+}
