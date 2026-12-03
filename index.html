@@ -272,7 +272,7 @@ var OLD_API='https://c--d9247eff-2a0e-43f5-9f77-72e1fa8a4bf4-prod.lovable.cloud/
 /* Kaydinta bogga: xogta waxay ku jirtaa Firebase Firestore; admin kaliya ayaa beddeli kara */
 (function(){
   var FS='https://firestore.googleapis.com/v1/projects/'+FIREBASE_PROJECT_ID+'/databases/(default)/documents/';
-  var SYNC=/^arendal_(news|cal|committee|media|times_.+|jumua|phone|wa|email|gallery|events|sections|active_season)$/;
+  var SYNC=/^arendal_(news|cal|committee|media|times_.+|jumua|phone|wa|email|gallery|events|sections|active_season|ptcfg|donate)$/;
   var ls=window.localStorage, P=Storage.prototype, oSet=P.setItem, oRem=P.removeItem;
   function sx(m,url,body,token,ctype){var x=new XMLHttpRequest();x.open(m,url,false);
     if(token)x.setRequestHeader('Authorization','Bearer '+token);
@@ -336,6 +336,16 @@ var OLD_API='https://c--d9247eff-2a0e-43f5-9f77-72e1fa8a4bf4-prod.lovable.cloud/
       var j=await r.json();if(!r.ok)throw Error((j.error&&j.error.message)||'LOGIN_FAILED');
       oSet.call(ls,'fb_auth',JSON.stringify({idToken:j.idToken,refreshToken:j.refreshToken,uid:j.localId,email:j.email,expiresAt:Date.now()+(+j.expiresIn)*1000}));},
     logout:function(){oRem.call(ls,'fb_auth');location.reload();},
+    subscribe:async function(email){
+      var r=await fetch(FS+'subscribers?key='+FIREBASE_API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({fields:{email:{stringValue:email},at:{timestampValue:new Date().toISOString()}}})});
+      if(!r.ok)throw Error('subscribe');},
+    listSubscribers:async function(){
+      if(!isAdmin)throw Error('Forbidden');var out=[],tok='';
+      do{var r=await fetch(FS+'subscribers?pageSize=300'+(tok?'&pageToken='+encodeURIComponent(tok):'')+'&key='+FIREBASE_API_KEY,{headers:{Authorization:'Bearer '+token()}});
+        if(!r.ok)throw Error('list '+r.status);var j=await r.json();
+        (j.documents||[]).forEach(function(d){out.push({email:d.fields.email.stringValue,at:(d.fields.at||{}).timestampValue||''});});tok=j.nextPageToken;}while(tok);
+      return out;},
     /* Ka soo guuri dhammaan xogta Lovable → Firebase (+ sawirrada → Cloudinary) */
     migrate:async function(log){
       if(!isAdmin)throw Error('Forbidden');
@@ -2058,7 +2068,13 @@ renderPrayerPage();
           log.textContent+='\n✅ DHAMMAAD: '+res.keys+' qaybood, '+res.files+' fayl la wareejiyay.'+
             (res.failed.length?'\n⚠️ '+res.failed.length+' fayl lama wareejin karin:\n'+res.failed.join('\n'):'');
         }catch(err){log.textContent+='\n❌ '+err.message;m.disabled=false;}});
-        act.append(m);}
+        act.append(m);
+        var sb=btn('📋 Subscribers','secondary',async function(){log.textContent='⏳…';
+          try{var list=await C.listSubscribers();var seen={},u=list.filter(function(x){var k=x.email.toLowerCase();if(seen[k])return false;seen[k]=1;return true;});
+            log.textContent=u.length+' email:\n\n'+u.map(function(x){return x.email;}).join('\n');
+            if(u.length&&navigator.clipboard){navigator.clipboard.writeText(u.map(function(x){return x.email;}).join(', '));log.textContent+='\n\n✅ Waa la koobiyeeyay (clipboard).';}
+          }catch(err){log.textContent='❌ '+err.message;}});
+        act.append(sb);}
       act.append(btn('🚪 Ka bax (Logout)','secondary',function(){C.logout();}),btn('Xir','secondary',function(){d.close();}));
     });
   });
@@ -2228,6 +2244,155 @@ async function uploadMediaFile(inp){var f=inp.files[0];if(!f)return;var st=docum
   var originalRender=window.render;
   window.render=function(){originalRender.apply(this,arguments);renderEvents();renderSections();};
   window.render();
+})();
+</script>
+<script>
+/* ===== SAXITAANNO: deeq, WhatsApp, subscribe, waqtiyada tooska ah ===== */
+(function(){
+  var ADMIN=function(){return document.documentElement.classList.contains('is-admin');};
+  var TX={
+    so:{copied:'✅ #795978 waa la koobiyeeyay — fur Vipps app-ka oo dheji.',noCard:'(Admin: link-ga kaarka lama gelin — dadka kale ma arkaan)',editDon:'✏️ Beddel link-yada deeqda',
+        pmode:'⚙️ Habka waqtiyada salaadda',manual:'Gacan (xilliyada)',auto:'Toos — xisaab maalin walba (Arendal)',fa:'Fajr xagal (°)',ia:'Isha xagal (°)',asr:'Asr',shafi:'Shaafici / Maaliki / Xanbali',hanafi:'Xanafi',
+        iq:'Iqaamah: daqiiqado kadib adhaanka',save:'💾 Kaydi',saved:'✅ Waa la kaydiyay',note:'Marka "Toos" la doorto, Jimcaha kaliya ayaa laga beddelaa "✏️ Beddel" ee kore. Hubi waqtiyada adoo la barbar dhigaya jadwalka masaajidka kahor intaadan shidin.',autoNote:'Waqtiyada si toos ah ayaa loo xisaabiyaa maalin walba.',subOk:'✅ Si guul ah ayaa loo diiwaan geliyay! Waad ku mahadsan tahay.',subErr:'Lama diiwaan gelin karo. Mar kale isku day.'},
+    no:{copied:'✅ #795978 er kopiert — åpne Vipps og lim inn.',noCard:'(Admin: kortlenke mangler — skjult for andre)',editDon:'✏️ Endre donasjonslenker',
+        pmode:'⚙️ Metode for bønnetider',manual:'Manuelt (sesonger)',auto:'Automatisk — beregnet daglig (Arendal)',fa:'Fajr-vinkel (°)',ia:'Isha-vinkel (°)',asr:'Asr',shafi:'Shafi / Maliki / Hanbali',hanafi:'Hanafi',
+        iq:'Iqamah: minutter etter adhan',save:'💾 Lagre',saved:'✅ Lagret',note:'Med "Automatisk" endres kun fredagsbønn under "✏️ Endre" over. Sammenlign med moskeens tabell før du slår det på.',autoNote:'Tidene beregnes automatisk hver dag.',subOk:'✅ Du er nå registrert! Takk.',subErr:'Kunne ikke registrere. Prøv igjen.'},
+    en:{copied:'✅ #795978 copied — open the Vipps app and paste.',noCard:'(Admin: card link not set — hidden from visitors)',editDon:'✏️ Edit donation links',
+        pmode:'⚙️ Prayer time method',manual:'Manual (seasons)',auto:'Automatic — calculated daily (Arendal)',fa:'Fajr angle (°)',ia:'Isha angle (°)',asr:'Asr',shafi:'Shafi / Maliki / Hanbali',hanafi:'Hanafi',
+        iq:'Iqamah: minutes after adhan',save:'💾 Save',saved:'✅ Saved',note:'In "Automatic" mode only Jumu\'ah is edited via "✏️ Edit" above. Compare with the mosque timetable before enabling.',autoNote:'Times are calculated automatically every day.',subOk:'✅ You are now registered! Thank you.',subErr:'Could not register. Please try again.'},
+    ar:{copied:'✅ تم نسخ #795978 — افتح تطبيق Vipps والصق الرقم.',noCard:'(للمشرف: رابط البطاقة غير مضاف — مخفي عن الزوار)',editDon:'✏️ تعديل روابط التبرع',
+        pmode:'⚙️ طريقة أوقات الصلاة',manual:'يدوي (المواسم)',auto:'تلقائي — حساب يومي (أريندال)',fa:'زاوية الفجر (°)',ia:'زاوية العشاء (°)',asr:'العصر',shafi:'الشافعي / المالكي / الحنبلي',hanafi:'الحنفي',
+        iq:'الإقامة: دقائق بعد الأذان',save:'💾 حفظ',saved:'✅ تم الحفظ',note:'في الوضع التلقائي تُعدَّل صلاة الجمعة فقط من "✏️ تعديل" أعلاه.',autoNote:'تُحسب الأوقات تلقائيًا كل يوم.',subOk:'✅ تم تسجيلك بنجاح! شكراً.',subErr:'تعذر التسجيل. حاول مرة أخرى.'}
+  };
+  function t(k){return (TX[lang]||TX.so)[k];}
+
+  /* ---------- 1. DEEQ: Vipps + Kaadh ---------- */
+  function getDon(){try{return JSON.parse(localStorage.getItem('arendal_donate'))||{};}catch(e){return {};}}
+  window.applyDonate=function(){
+    var d=getDon(), v=document.querySelector('.don-card.vipps'), c=document.querySelector('.don-card.stripe');
+    if(v){
+      if(d.vipps){v.href=d.vipps;v.target='_blank';v.onclick=null;}
+      else{v.href='#';v.removeAttribute('target');v.onclick=function(e){e.preventDefault();
+        try{navigator.clipboard.writeText('795978');}catch(_){}
+        var m=document.getElementById('don-copied');if(!m){m=document.createElement('p');m.id='don-copied';m.style.cssText='margin-top:10px;font-weight:600;font-size:14px';v.append(m);}
+        m.textContent=t('copied');};}
+    }
+    if(c){
+      var note=document.getElementById('don-card-note');
+      if(d.card){c.href=d.card;c.target='_blank';c.style.display='';c.onclick=null;if(note)note.remove();}
+      else{c.href='#';c.removeAttribute('target');c.onclick=function(e){e.preventDefault();};
+        c.style.display=ADMIN()?'':'none';
+        if(ADMIN()){if(!note){note=document.createElement('p');note.id='don-card-note';note.style.cssText='font-size:12px;margin-top:8px;opacity:.9';c.append(note);}note.textContent=t('noCard');}}
+    }
+    var g=document.querySelector('.don-grid');
+    if(g&&!document.getElementById('don-edit')){var b=document.createElement('button');b.id='don-edit';b.className='adm-only content-button';b.style.marginBottom='16px';
+      b.onclick=function(){var cur=getDon();
+        var vu=prompt('Vipps link (ikhtiyaari, tusaale https://qr.vipps.no/...). Madhan = lambarka ayaa la koobiyeeyaa:',cur.vipps||'');if(vu===null)return;
+        var cu=prompt('Kaadh bangi link (Stripe Payment Link, tusaale https://buy.stripe.com/...). Madhan = waa la qarinayaa:',cur.card||'');if(cu===null)return;
+        function ok(u){return !u||/^https:\/\//.test(u);}
+        if(!ok(vu.trim())||!ok(cu.trim())){alert('Link-gu waa inuu ku bilaabmaa https://');return;}
+        localStorage.setItem('arendal_donate',JSON.stringify({vipps:vu.trim(),card:cu.trim()}));applyDonate();};
+      g.after(b);}
+    var eb=document.getElementById('don-edit');if(eb)eb.textContent=t('editDon');
+  };
+
+  /* ---------- 2. WHATSAPP: qari haddii aan link la gelin ---------- */
+  window.applyWa=function(){var u=waUrl(getWa());
+    document.querySelectorAll('#wa-btn,.btn-wa').forEach(function(a){
+      if(u){a.href=u;a.target='_blank';a.rel='noopener';a.style.display='';}
+      else{a.removeAttribute('href');a.style.display='none';}});};
+
+  /* ---------- 3. SUBSCRIBE → Firestore ---------- */
+  window.subscribeEmail=async function(){
+    var inp=document.getElementById('sub-email'),email=inp.value.trim(),btn=document.getElementById('sub-btn');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert(UI_L[lang].alert_email);return;}
+    btn.disabled=true;
+    try{await window.__cloud.subscribe(email);inp.value='';var msg=document.getElementById('sub-msg');msg.textContent=t('subOk');msg.style.display='block';setTimeout(function(){msg.style.display='none';},4000);}
+    catch(e){alert(t('subErr'));}
+    btn.disabled=false;};
+
+  /* ---------- 4. WAQTIYADA SALAADDA: xisaab toos ah ---------- */
+  var LAT=58.4615, LNG=8.7724, R=Math.PI/180, D=180/Math.PI;
+  var DEF={mode:'manual',fajr:18,isha:17,asr:1,iq:{fajr:20,dhuhr:15,asr:15,maghrib:5,isha:15}};
+  window.getPtCfg=function(){try{var s=JSON.parse(localStorage.getItem('arendal_ptcfg'))||{};return Object.assign({},DEF,s,{iq:Object.assign({},DEF.iq,s.iq||{})});}catch(e){return JSON.parse(JSON.stringify(DEF));}};
+  function osloParts(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);return p;}
+  function osloOffset(){try{var s=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Oslo',timeZoneName:'shortOffset'}).formatToParts(new Date()).find(function(p){return p.type==='timeZoneName';}).value;var m=s.match(/GMT([+-]\d+)/);return m?+m[1]:1;}catch(e){return 1;}}
+  function fix(a,b){a=a-b*Math.floor(a/b);return a<0?a+b:a;}
+  window.calcPrayerTimes=function(cfg,ymd,tz){
+    ymd=ymd||osloParts();tz=(tz==null)?osloOffset():tz;
+    var y=ymd[0],m=ymd[1],d=ymd[2];if(m<=2){y--;m+=12;}
+    var A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+    var jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5-LNG/(15*24);
+    function sun(j){var Dd=j-2451545,g=fix(357.529+0.98560028*Dd,360),q=fix(280.459+0.98564736*Dd,360),
+      L=fix(q+1.915*Math.sin(g*R)+0.020*Math.sin(2*g*R),360),e=23.439-0.00000036*Dd,
+      RA=Math.atan2(Math.cos(e*R)*Math.sin(L*R),Math.cos(L*R))*D/15,eqt=q/15-fix(RA,24);
+      if(eqt>12)eqt-=24;if(eqt<-12)eqt+=24;
+      return {decl:Math.asin(Math.sin(e*R)*Math.sin(L*R))*D,eqt:eqt};}
+    function mid(h){return fix(12-sun(jd+h/24).eqt,24);}
+    function ang(a,h,ccw){var s=sun(jd+h/24),x=(-Math.sin(a*R)-Math.sin(s.decl*R)*Math.sin(LAT*R))/(Math.cos(s.decl*R)*Math.cos(LAT*R));
+      if(Math.abs(x)>1)return NaN;var T=Math.acos(x)*D/15;return mid(h)+(ccw?-T:T);}
+    function asr(f,h){var s=sun(jd+h/24);return ang(-Math.atan(1/(f+Math.tan(Math.abs(LAT-s.decl)*R)))*D,h);}
+    var c=cfg||getPtCfg(), r={};
+    function pass(g){return {fajr:ang(c.fajr,g.fajr,true),sunrise:ang(0.833,g.sunrise,true),dhuhr:mid(g.dhuhr),asr:asr(c.asr,g.asr),sunset:ang(0.833,g.sunset),isha:ang(c.isha,g.isha)};}
+    var g0={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18,isha:18};
+    r=pass(g0);Object.keys(g0).forEach(function(k){g0[k]=isNaN(r[k])?g0[k]:r[k];});r=pass(g0);
+    /* gobollada woqooyiga: hab "angle-based" */
+    var night=fix(r.sunrise-r.sunset,24);
+    var pf=c.fajr/60*night, pi=c.isha/60*night;
+    if(isNaN(r.fajr)||fix(r.sunrise-r.fajr,24)>pf)r.fajr=r.sunrise-pf;
+    if(isNaN(r.isha)||fix(r.isha-r.sunset,24)>pi)r.isha=r.sunset+pi;
+    var adj=tz-LNG/15, out={};
+    function hm(h){var mm=Math.round(fix(h+adj,24)*60);return minsToStr(mm);}
+    out.fajr=hm(r.fajr);out.dhuhr=hm(r.dhuhr+1/60);out.asr=hm(r.asr);out.maghrib=hm(r.sunset);out.isha=hm(r.isha);out.sunrise=hm(r.sunrise);
+    ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){out[k+'_iq']=minsToStr(timeToMins(out[k])+(+c.iq[k]||0));});
+    return out;};
+
+  var origGet=window.getSeasonTimes;
+  window.getSeasonTimes=function(){var c=getPtCfg();if(c.mode==='auto'){try{return calcPrayerTimes(c);}catch(e){}}return origGet();};
+
+  function buildPtAdmin(){
+    var host=document.querySelector('#page-prayer .wrap-sm');if(!host)return;
+    var box=document.getElementById('pt-cfg');
+    if(!box){box=document.createElement('div');box.id='pt-cfg';box.className='adm-only';
+      box.style.cssText='margin-top:20px;background:#fff;border:1px solid #bbf7d0;border-radius:16px;padding:22px';host.append(box);}
+    var c=getPtCfg(), names={fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
+    var inS='padding:8px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;width:100%;margin-top:4px;background:#fff';
+    box.innerHTML='<h3 style="font-size:15px;font-weight:700;color:var(--green);margin-bottom:12px">'+t('pmode')+'</h3>'+
+      '<label style="display:block;margin-bottom:6px"><input type="radio" name="ptm" value="manual" '+(c.mode!=='auto'?'checked':'')+'> '+t('manual')+'</label>'+
+      '<label style="display:block;margin-bottom:12px"><input type="radio" name="ptm" value="auto" '+(c.mode==='auto'?'checked':'')+'> '+t('auto')+'</label>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px">'+
+        '<label style="font-size:13px;font-weight:600">'+t('fa')+'<input id="pt-fa" type="number" step="0.5" min="10" max="20" value="'+c.fajr+'" style="'+inS+'"></label>'+
+        '<label style="font-size:13px;font-weight:600">'+t('ia')+'<input id="pt-ia" type="number" step="0.5" min="10" max="20" value="'+c.isha+'" style="'+inS+'"></label>'+
+        '<label style="font-size:13px;font-weight:600">'+t('asr')+'<select id="pt-asr" style="'+inS+'"><option value="1" '+(c.asr==1?'selected':'')+'>'+t('shafi')+'</option><option value="2" '+(c.asr==2?'selected':'')+'>'+t('hanafi')+'</option></select></label>'+
+      '</div><p style="font-size:13px;font-weight:600;margin-bottom:6px">'+t('iq')+'</p>'+
+      '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px">'+
+        Object.keys(names).map(function(k){return '<label style="font-size:12px;text-align:center">'+names[k]+'<input id="pt-iq-'+k+'" type="number" min="0" max="90" value="'+c.iq[k]+'" style="'+inS+';text-align:center"></label>';}).join('')+
+      '</div><p style="font-size:12px;color:var(--stone);margin-bottom:12px;line-height:1.5">'+t('note')+'</p>'+
+      '<button type="button" id="pt-save" class="content-button">'+t('save')+'</button> <span id="pt-msg" class="content-feedback"></span>';
+    document.getElementById('pt-save').onclick=function(){
+      var n={mode:(box.querySelector('input[name=ptm]:checked')||{}).value||'manual',fajr:+document.getElementById('pt-fa').value||18,isha:+document.getElementById('pt-ia').value||17,asr:+document.getElementById('pt-asr').value||1,iq:{}};
+      Object.keys(names).forEach(function(k){n.iq[k]=Math.max(0,+document.getElementById('pt-iq-'+k).value||0);});
+      localStorage.setItem('arendal_ptcfg',JSON.stringify(n));
+      document.getElementById('pt-msg').textContent=t('saved');renderPrayerPage();if(typeof renderTicker==='function')renderTicker();};
+  }
+  function applyAutoUI(){
+    var auto=getPtCfg().mode==='auto', row=document.getElementById('ssn-winter');
+    if(row&&row.parentElement)row.parentElement.style.display=auto?'none':'flex';
+    var sn=document.getElementById('admin-season-name');if(sn&&auto)sn.textContent=t('autoNote');
+    var note=document.getElementById('pr-auto-note');
+    if(auto){if(!note){note=document.createElement('p');note.id='pr-auto-note';note.style.cssText='text-align:center;font-size:12px;color:var(--stone);margin-top:-6px';var pn=document.getElementById('pr-note');if(pn)pn.after(note);}if(note){var s=calcPrayerTimes();note.textContent='☀️ '+s.sunrise+' · '+t('autoNote');}}
+    else if(note)note.remove();
+  }
+  var origRPP=window.renderPrayerPage;
+  window.renderPrayerPage=function(){origRPP.apply(this,arguments);applyAutoUI();buildPtAdmin();};
+
+  /* ---------- isku xir render ---------- */
+  var r0=window.render;
+  window.render=function(){r0.apply(this,arguments);applyDonate();applyWa();applyAutoUI();buildPtAdmin();};
+  window.render();
+  /* saacadda: ticker-ka cusbooneysii marka maalintu is beddesho */
+  var lastDay=osloParts().join('-');
+  setInterval(function(){var d=osloParts().join('-');if(d!==lastDay){lastDay=d;renderPrayerPage();}},60000);
 })();
 </script>
 </body>
